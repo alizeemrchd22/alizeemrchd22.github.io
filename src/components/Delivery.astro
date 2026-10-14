@@ -11,28 +11,24 @@ const phases = [
     name: "Development",
     i18n: "delivery.dev",
     text: "Scope first: which features genuinely belong in the MVP, and which can wait for the next release. Then the day-to-day, and supporting the developers through integrations and migrations.",
-    chips: ["Scoping", "MVP priorities", "Backlog", "Sprints", "Integrations"],
   },
   {
     n: "02",
     name: "UAT",
     i18n: "delivery.uat",
     text: "Choosing the right key users matters more than the test plan. I find the people inside the business who will actually live with the tool, frame what they test, and turn their feedback into a prioritised list.",
-    chips: ["Key user selection", "Test scope", "Feedback triage"],
   },
   {
     n: "03",
     name: "Pilot",
     i18n: "delivery.pilot",
     text: "A controlled release to one department before everyone else. It is the last place to catch what only ever shows up in real operations.",
-    chips: ["Department selection", "Deadlines", "Operational checks"],
   },
   {
     n: "04",
     name: "Go Live",
     i18n: "delivery.golive",
     text: "Full rollout, and the training that makes it stick. A tool nobody knows how to use has not shipped yet.",
-    chips: ["Rollout plan", "Training", "Documentation"],
   },
 ];
 ---
@@ -53,8 +49,8 @@ const phases = [
     <div class="pmd__top">
       <div class="pmloop" aria-hidden="true">
         <svg class="pmloop__ring" viewBox="0 0 220 220">
-          <circle cx="110" cy="110" r="84" fill="none" stroke="rgba(252,255,64,.22)" stroke-width="1.5" stroke-dasharray="4 9" stroke-linecap="round" />
-          <circle class="pmloop__arc" cx="110" cy="110" r="84" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
+          <circle cx="110" cy="110" r="70" fill="none" stroke="rgba(252,255,64,.22)" stroke-width="1.5" stroke-dasharray="4 9" stroke-linecap="round" />
+          <circle class="pmloop__arc" cx="110" cy="110" r="70" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
         </svg>
         <span class="pmloop__core">
           <span class="pmloop__core-top">Agile</span>
@@ -86,9 +82,6 @@ const phases = [
           <span class="pmstep__n">{p.n}</span>
           <h3 class="pmstep__name">{p.name}</h3>
           <p class="pmstep__text" data-i18n={`${p.i18n}.text`}>{p.text}</p>
-          <ul class="pmstep__chips">
-            {p.chips.map((c) => <li class="chip chip--dark">{c}</li>)}
-          </ul>
         </li>
       ))}
     </ol>
@@ -102,6 +95,10 @@ const phases = [
     background:
       radial-gradient(44% 54% at 12% 10%, rgba(252,255,64,.11), transparent 70%),
       radial-gradient(40% 50% at 92% 82%, rgba(95,217,255,.09), transparent 72%);
+    /* Sans ce fondu, le halo est tranché net par overflow:hidden et dessine
+       une démarcation horizontale entre cette section et la précédente. */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
   }
   .pmd .container { position: relative; z-index: 1; }
 
@@ -124,7 +121,7 @@ const phases = [
   .pmloop__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
   /* L'arc jaune tourne lentement : la boucle est vivante, pas un schéma figé */
   .pmloop__arc {
-    stroke-dasharray: 60 468;
+    stroke-dasharray: 50 390;
     transform-origin: 50% 50%;
     animation: pmspin 7s linear infinite;
   }
@@ -146,9 +143,8 @@ const phases = [
   .pmloop__node span {
     display: inline-block; transform: translate(-50%, -50%);
     white-space: nowrap;
-    font-size: 13px; letter-spacing: .02em; color: rgba(255,255,255,.82);
-    background: #1d1d1d; border: 1px solid rgba(252,255,64,.3);
-    padding: 7px 14px; border-radius: 999px;
+    font-size: 13.5px; letter-spacing: .06em; text-transform: uppercase;
+    color: rgba(255,255,255,.62);
   }
 
   .pmd__aside-title {
@@ -189,7 +185,6 @@ const phases = [
     font-size: clamp(1.2rem, 1.8vw, 1.5rem); color: var(--white);
   }
   .pmstep__text { margin-top: 14px; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.58); }
-  .pmstep__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 
   @media (max-width: 1024px) {
     .pmd__top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
