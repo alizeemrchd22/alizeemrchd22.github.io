@@ -28,7 +28,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "nav.portfolio": "Data Science / Engineering",
     "nav.aboutme": "About Me",
 
-    "hero.roles": "Data Science · UX/UI · Project Management",
+    "hero.roles": "Data Science · Machine Learning · Product Management",
     "hero.titleMain": "I help transform complex information into better decisions, better products and",
     "hero.titleAccent": "practical solutions.",
 
@@ -39,7 +39,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "values.adventurous.title": "Adventurous",
     "values.adventurous.text": "I embrace new challenges with curiosity and determination. Whether it's a new industry, technology or responsibility, I'm always eager to learn, adapt and stay ahead in a fast-changing world.",
 
-    "projects.title": "Data Science Projects",
+    "projects.title": "Machine Learning / Data Science Projects",
     "projects.pitch.phishing": "A classifier that flags malicious URLs on the PhiUSIIL dataset, and a lesson in spotting data leakage.",
     "projects.pitch.socialMedia": "Predicting negative mental-health impact from usage patterns, then segmenting who is most at risk.",
     "projects.pitch.marketing": "Ranking prospects in a telecom campaign so the calls go to the people most likely to subscribe.",
@@ -105,7 +105,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "nav.portfolio": "Data Science / Engineering",
     "nav.aboutme": "À propos de moi",
 
-    "hero.roles": "Data Science · UX/UI · Gestion de projet",
+    "hero.roles": "Data Science · Machine Learning · Product Management",
     "hero.titleMain": "Je rends l'information complexe compréhensible : de meilleures décisions, de meilleurs produits, des",
     "hero.titleAccent": "solutions concrètes.",
 
@@ -116,7 +116,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "values.adventurous.title": "Aventurière",
     "values.adventurous.text": "J'aborde chaque nouveau défi avec curiosité et détermination. Qu'il s'agisse d'un nouveau secteur, d'une nouvelle technologie ou d'une nouvelle responsabilité, j'apprends et je m'adapte pour rester à la pointe dans un monde qui change vite.",
 
-    "projects.title": "Projets Data Science",
+    "projects.title": "Projets Machine Learning / Data Science",
     "projects.pitch.phishing": "Détecter automatiquement les URL malveillantes, en déjouant les variables piégées qui gonflent artificiellement les performances du modèle.",
     "projects.pitch.socialMedia": "Mesurer l'effet des réseaux sociaux sur la santé mentale, et identifier les facteurs de risque les plus déterminants.",
     "projects.pitch.marketing": "Repérer, dans une campagne télécom, les clients à contacter en priorité : ceux qui ont le plus de chances de souscrire.",
@@ -183,7 +183,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "nav.portfolio": "Data Science / Engineering",
     "nav.aboutme": "Sobre mí",
 
-    "hero.roles": "Data Science · UX/UI · Gestión de proyectos",
+    "hero.roles": "Data Science · Machine Learning · Product Management",
     "hero.titleMain": "Ayudo a transformar información compleja en decisiones más acertadas, mejores productos y",
     "hero.titleAccent": "soluciones prácticas.",
 
@@ -194,7 +194,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "values.adventurous.title": "Aventurera",
     "values.adventurous.text": "Afronto cada nuevo reto con curiosidad y determinación. Ya sea una nueva industria, tecnología o responsabilidad, siempre estoy dispuesta a aprender, adaptarme y mantenerme a la vanguardia en un mundo que cambia rápido.",
 
-    "projects.title": "Proyectos de Data Science",
+    "projects.title": "Proyectos de Machine Learning / Data Science",
     "projects.pitch.phishing": "Un clasificador que detecta URLs maliciosas en el dataset PhiUSIIL, y una lección sobre fugas de datos.",
     "projects.pitch.socialMedia": "Predecir el impacto negativo en la salud mental a partir de los patrones de uso, y luego identificar quién está más en riesgo.",
     "projects.pitch.marketing": "Detectar, en una campaña de telecomunicaciones, a qué clientes llamar primero: los que tienen más probabilidades de contratar.",
@@ -260,7 +260,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "nav.portfolio": "数据科学与工程",
     "nav.aboutme": "关于我",
 
-    "hero.roles": "数据科学 · UX/UI · 项目管理",
+    "hero.roles": "数据科学 · 机器学习 · 产品管理",
     "hero.titleMain": "我帮助将复杂的信息转化为更好的决策、更好的产品，以及",
     "hero.titleAccent": "切实可行的解决方案。",
 
@@ -271,7 +271,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "values.adventurous.title": "敢于冒险",
     "values.adventurous.text": "我以好奇心和决心迎接每一个新挑战。无论是新的行业、新技术还是新的责任，我都乐于学习、适应，并在快速变化的世界中保持领先。",
 
-    "projects.title": "数据科学项目",
+    "projects.title": "机器学习 / 数据科学项目",
     "projects.pitch.phishing": "一个在 PhiUSIIL 数据集上识别恶意网址的分类器，也是一堂关于数据泄漏的课。",
     "projects.pitch.socialMedia": "根据使用习惯预测对心理健康的负面影响，并识别出风险最高的人群。",
     "projects.pitch.marketing": "在电信营销活动中找出最值得优先致电的客户，也就是最有可能签约的那批人。",

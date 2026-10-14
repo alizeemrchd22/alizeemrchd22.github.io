@@ -10,11 +10,30 @@ const experiences = [
   {
     id: "lagardere", company: "Lagardère AWPL", meta: "Travel Retail · Sydney",
     year: "2026-Present", role: "Product Manager",
-    tags: ["Project Management", "Agile", "Asana", "UAT", "UX", "Confluence"],
+    tags: ["Product Management", "Agile", "Asana", "Backlog & Sprints", "MVP Scoping", "UAT", "UX", "Confluence"],
+    intro:
+      "Product Manager alongside a team of four developers, covering internal application development and machine-learning sales forecasting. I own the delivery side: what goes into each MVP, how it reaches users, and whether it survives contact with store operations.",
+    // Noms internes volontairement omis : les applications sont décrites par leur fonction.
+    projects: [
+      {
+        name: "Internal ticketing system",
+        text: "The largest of the three, built around three modules. A store module, where teams raise operational issues that escalate to head office, alongside their daily operational checklists. A health and safety module covering warehouses and stores, tied to asset management. And a support module that lets any department in the group raise and route tickets to another, not just stores and warehouses.",
+      },
+      {
+        name: "Contract management platform",
+        text: "Three connected stages: vendor onboarding, which was already live, then contract creation, then approval. Contract creation meant sitting with legal to define every field and build templates per department, so each clause matches the type of contract that department actually signs. On top of that, an approval chain with routing to stakeholders and digital signature. The hardest part was the supplier rebate calculation: most contracts are stock purchases, but some are service agreements where the vendor pays us instead, and the platform has to compute the amount to invoice them from the contract terms.",
+      },
+      {
+        name: "Store asset productivity",
+        text: "A multi-module application built on a 3D representation of each store, so every available product can be allocated to a physical location. That granularity is what makes it possible to compute revenue and net sales per square metre, and from there to measure how productive each asset is: gondolas, fridges, and every other fixture on the shop floor.",
+      },
+    ],
     bullets: [
       "Set up Agile project management in Asana, paired with an operational owner on the business side.",
-      "Built the macro project plan end to end: development, UAT, pilot, then go-live to users, with deadlines, milestones and a dedicated training phase.",
-      "Ran the user training phase to onboard teams onto the newly launched tools and applications.",
+      "Ran the backlog and sprints, broke features down, and defined the MVP scope: which features make the first release and which wait.",
+      "Scoped each UAT phase, including which department tests first, then the pilot, its users and its deadlines, through to the go-live scope.",
+      "Built the macro project plan from development to go-live, with deadlines, milestones and a dedicated training phase.",
+      "Ran user training to embed the tools into day-to-day operations, not just to demonstrate them.",
       "Tested the applications and platforms, and proposed UX design improvements off the back of it.",
       "Maintained the technical documentation for the whole application portfolio in Confluence.",
     ],
@@ -107,6 +126,18 @@ const experiences = [
               <ul class="xp__tags">
                 {e.tags.map((t) => <li class="xp__tag">{t}</li>)}
               </ul>
+              {e.intro && <p class="xp__intro">{e.intro}</p>}
+              {e.projects && (
+                <div class="xp__projects">
+                  <h3 class="xp__projects-label">Products I led</h3>
+                  {e.projects.map((p) => (
+                    <article class="xp-proj">
+                      <h4 class="xp-proj__name">{p.name}</h4>
+                      <p class="xp-proj__text">{p.text}</p>
+                    </article>
+                  ))}
+                </div>
+              )}
               <ul class="xp__bullets">
                 {e.bullets.map((b) => <li>{b}</li>)}
               </ul>
@@ -153,6 +184,29 @@ const experiences = [
   .xp__company { font-family: var(--font); font-weight: 600; font-size: 32px; line-height: 1.18; color: var(--white); }
   .xp__meta { font-size: 18px; color: rgba(250,250,250,0.4); }
   .xp__role { margin-top: 20px; font-size: 18px; color: var(--primary); }
+
+  .xp__intro {
+    margin-top: 28px; max-width: 680px;
+    font-size: 19px; line-height: 1.6; color: rgba(250,250,250,.78);
+  }
+
+  /* Produits pilotés : mis en avant au-dessus des missions */
+  .xp__projects { margin-top: 40px; max-width: 700px; display: flex; flex-direction: column; gap: 24px; }
+  .xp__projects-label {
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--primary);
+  }
+  .xp-proj {
+    padding: 24px 26px;
+    background: rgba(255,255,255,.035);
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 20px;
+  }
+  .xp-proj__name {
+    font-family: var(--font); font-weight: 500; font-size: 1.05rem; color: var(--white);
+    margin-bottom: 12px;
+  }
+  .xp-proj__text { font-size: 16px; line-height: 1.62; color: rgba(250,250,250,.6); }
 
   .xp__tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
   .xp__tag {
