@@ -39,6 +39,15 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "values.adventurous.title": "Adventurous",
     "values.adventurous.text": "I embrace new challenges with curiosity and determination. Whether it's a new industry, technology or responsibility, I'm always eager to learn, adapt and stay ahead in a fast-changing world.",
 
+    "delivery.kicker": "Product Management",
+    "delivery.title": "From backlog to go-live.",
+    "delivery.intro": "A product does not ship because the code is finished. It ships because someone decided what went in, who tested it, and when it was ready to meet real users. That is the part I own.",
+    "delivery.loopTitle": "Two levels, at the same time",
+    "delivery.loopText": "The board, where tasks move day to day and the team knows what it is doing this week. And the macro plan above it, which runs from the first ticket to the day the last store is trained. Losing sight of either one is how projects quietly slip.",
+    "delivery.dev.text": "Scope first: which features genuinely belong in the MVP, and which can wait for the next release. Then the day-to-day, and supporting the developers through integrations and migrations.",
+    "delivery.uat.text": "Choosing the right key users matters more than the test plan. I find the people inside the business who will actually live with the tool, frame what they test, and turn their feedback into a prioritised list.",
+    "delivery.pilot.text": "A controlled release to one department before everyone else. It is the last place to catch what only ever shows up in real operations.",
+    "delivery.golive.text": "Full rollout, and the training that makes it stick. A tool nobody knows how to use has not shipped yet.",
     "projects.title": "Machine Learning / Data Science Projects",
     "projects.pitch.phishing": "A classifier that flags malicious URLs on the PhiUSIIL dataset, and a lesson in spotting data leakage.",
     "projects.pitch.socialMedia": "Predicting negative mental-health impact from usage patterns, then segmenting who is most at risk.",
@@ -46,7 +55,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
 
     "backpack.title": "What's in my backpack ?",
     "backpack.intro": "A mix of code, design and project tools I've picked up along the way, and actually use to get things done.",
-    "backpack.pm": "Project Management",
+    "backpack.pm": "Product Management",
     "backpack.ds": "Data Science",
     "backpack.design": "Design",
 
@@ -116,6 +125,15 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "values.adventurous.title": "Aventurière",
     "values.adventurous.text": "J'aborde chaque nouveau défi avec curiosité et détermination. Qu'il s'agisse d'un nouveau secteur, d'une nouvelle technologie ou d'une nouvelle responsabilité, j'apprends et je m'adapte pour rester à la pointe dans un monde qui change vite.",
 
+    "delivery.kicker": "Product Management",
+    "delivery.title": "Du backlog à la mise en production.",
+    "delivery.intro": "Un produit ne sort pas parce que le code est fini. Il sort parce que quelqu'un a tranché ce qui entrait dedans, qui le testait, et à quel moment il était prêt pour de vrais utilisateurs. C'est cette partie-là que je porte.",
+    "delivery.loopTitle": "Deux niveaux à la fois",
+    "delivery.loopText": "Le board, où les tâches avancent au jour le jour et où l'équipe sait ce qu'elle fait cette semaine. Et au-dessus, le plan macro, qui va du premier ticket au jour où le dernier magasin est formé. Perdre l'un des deux de vue, c'est comme ça que les projets dérapent sans bruit.",
+    "delivery.dev.text": "Cadrer d'abord : quelles fonctionnalités ont vraiment leur place dans le MVP, et lesquelles attendront la version suivante. Ensuite le quotidien, et l'accompagnement des développeurs sur les intégrations et les migrations.",
+    "delivery.uat.text": "Bien choisir les key users compte plus que le plan de test. Je vais chercher les personnes qui vivront vraiment avec l'outil, je cadre ce qu'elles testent, et je transforme leurs retours en liste priorisée.",
+    "delivery.pilot.text": "Une mise en service contrôlée sur un seul service avant tout le monde. C'est le dernier endroit où attraper ce qui n'apparaît qu'en conditions réelles.",
+    "delivery.golive.text": "Déploiement complet, et la formation qui fait que ça tient. Un outil que personne ne sait utiliser n'est pas encore livré.",
     "projects.title": "Projets Machine Learning / Data Science",
     "projects.pitch.phishing": "Détecter automatiquement les URL malveillantes, en déjouant les variables piégées qui gonflent artificiellement les performances du modèle.",
     "projects.pitch.socialMedia": "Mesurer l'effet des réseaux sociaux sur la santé mentale, et identifier les facteurs de risque les plus déterminants.",
@@ -123,7 +141,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
 
     "backpack.title": "Mes compétences couteau suisse",
     "backpack.intro": "Data, design et gestion de projet : les outils que j'ai appris à manier au fil des projets, et dont je me sers vraiment au quotidien.",
-    "backpack.pm": "Gestion de projet",
+    "backpack.pm": "Product Management",
     "backpack.ds": "Data Science",
     "backpack.design": "Design",
 
@@ -194,6 +212,15 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "values.adventurous.title": "Aventurera",
     "values.adventurous.text": "Afronto cada nuevo reto con curiosidad y determinación. Ya sea una nueva industria, tecnología o responsabilidad, siempre estoy dispuesta a aprender, adaptarme y mantenerme a la vanguardia en un mundo que cambia rápido.",
 
+    "delivery.kicker": "Product Management",
+    "delivery.title": "Del backlog a la puesta en producción.",
+    "delivery.intro": "Un producto no sale porque el código esté terminado. Sale porque alguien decidió qué entraba, quién lo probaba y cuándo estaba listo para usuarios reales. Esa es la parte que llevo yo.",
+    "delivery.loopTitle": "Dos niveles a la vez",
+    "delivery.loopText": "El tablero, donde las tareas avanzan día a día y el equipo sabe qué está haciendo esta semana. Y por encima, el plan macro, que va del primer ticket al día en que se forma la última tienda. Perder de vista cualquiera de los dos es como los proyectos se desvían sin hacer ruido.",
+    "delivery.dev.text": "Primero el alcance: qué funcionalidades pertenecen de verdad al MVP y cuáles pueden esperar a la siguiente versión. Después el día a día, y el acompañamiento a los desarrolladores en integraciones y migraciones.",
+    "delivery.uat.text": "Elegir bien a los key users importa más que el plan de pruebas. Busco a las personas que van a convivir con la herramienta, delimito qué prueban y convierto sus comentarios en una lista priorizada.",
+    "delivery.pilot.text": "Una puesta en marcha controlada en un solo departamento antes que el resto. Es el último sitio donde detectar lo que solo aparece en operación real.",
+    "delivery.golive.text": "Despliegue completo, y la formación que hace que cuaje. Una herramienta que nadie sabe usar todavía no está entregada.",
     "projects.title": "Proyectos de Machine Learning / Data Science",
     "projects.pitch.phishing": "Un clasificador que detecta URLs maliciosas en el dataset PhiUSIIL, y una lección sobre fugas de datos.",
     "projects.pitch.socialMedia": "Predecir el impacto negativo en la salud mental a partir de los patrones de uso, y luego identificar quién está más en riesgo.",
@@ -201,7 +228,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
 
     "backpack.title": "¿Qué llevo en mi mochila?",
     "backpack.intro": "Una mezcla de herramientas de código, diseño y gestión de proyectos que he ido reuniendo con el tiempo, y que realmente uso para sacar el trabajo adelante.",
-    "backpack.pm": "Gestión de proyectos",
+    "backpack.pm": "Product Management",
     "backpack.ds": "Data Science",
     "backpack.design": "Diseño",
 
@@ -271,6 +298,15 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "values.adventurous.title": "敢于冒险",
     "values.adventurous.text": "我以好奇心和决心迎接每一个新挑战。无论是新的行业、新技术还是新的责任，我都乐于学习、适应，并在快速变化的世界中保持领先。",
 
+    "delivery.kicker": "产品管理",
+    "delivery.title": "从 backlog 到正式上线。",
+    "delivery.intro": "产品能上线，不是因为代码写完了，而是因为有人决定了做什么、由谁来测，以及什么时候可以交到真实用户手上。这部分由我负责。",
+    "delivery.loopTitle": "两个层面，同时推进",
+    "delivery.loopText": "一边是看板，任务每天往前走，团队清楚这周在做什么；一边是更高一层的整体计划，从第一张工单一直到最后一家门店完成培训。任何一边失焦，项目就会悄悄滑坡。",
+    "delivery.dev.text": "先定范围：哪些功能真正属于 MVP，哪些可以留到下一个版本。然后是日常推进，以及在集成和迁移上支持开发团队。",
+    "delivery.uat.text": "选对关键用户，比测试计划本身更重要。我会找到真正要长期使用这个工具的人，划定他们的测试范围，再把反馈整理成有优先级的清单。",
+    "delivery.pilot.text": "在全面推开之前，先在一个部门做受控上线。这是捕捉那些只有在真实业务场景下才会暴露的问题的最后机会。",
+    "delivery.golive.text": "全量推广，加上让它真正落地的培训。没有人会用的工具，不算交付完成。",
     "projects.title": "机器学习 / 数据科学项目",
     "projects.pitch.phishing": "一个在 PhiUSIIL 数据集上识别恶意网址的分类器，也是一堂关于数据泄漏的课。",
     "projects.pitch.socialMedia": "根据使用习惯预测对心理健康的负面影响，并识别出风险最高的人群。",
@@ -278,7 +314,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
 
     "backpack.title": "我的工具箱里有什么？",
     "backpack.intro": "这是我一路积累下来的代码、设计和项目管理工具，而且是真正在用的那些。",
-    "backpack.pm": "项目管理",
+    "backpack.pm": "产品管理",
     "backpack.ds": "数据科学",
     "backpack.design": "设计",
 

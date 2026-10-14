@@ -1,0 +1,207 @@
+---
+// Section "comment je livre un produit" : la boucle agile du développement,
+// puis le rail linéaire Development -> UAT -> Pilot -> Go Live.
+// Les libellés de phase (UAT, Pilot, Go Live) ne sont pas traduits : ce sont
+// des termes employés tels quels dans les équipes produit francophones.
+const loop = ["Backlog", "Sprint planning", "Stand-ups", "Review"];
+
+const phases = [
+  {
+    n: "01",
+    name: "Development",
+    i18n: "delivery.dev",
+    text: "Scope first: which features genuinely belong in the MVP, and which can wait for the next release. Then the day-to-day, and supporting the developers through integrations and migrations.",
+    chips: ["Scoping", "MVP priorities", "Backlog", "Sprints", "Integrations"],
+  },
+  {
+    n: "02",
+    name: "UAT",
+    i18n: "delivery.uat",
+    text: "Choosing the right key users matters more than the test plan. I find the people inside the business who will actually live with the tool, frame what they test, and turn their feedback into a prioritised list.",
+    chips: ["Key user selection", "Test scope", "Feedback triage"],
+  },
+  {
+    n: "03",
+    name: "Pilot",
+    i18n: "delivery.pilot",
+    text: "A controlled release to one department before everyone else. It is the last place to catch what only ever shows up in real operations.",
+    chips: ["Department selection", "Deadlines", "Operational checks"],
+  },
+  {
+    n: "04",
+    name: "Go Live",
+    i18n: "delivery.golive",
+    text: "Full rollout, and the training that makes it stick. A tool nobody knows how to use has not shipped yet.",
+    chips: ["Rollout plan", "Training", "Documentation"],
+  },
+];
+---
+
+<section class="pmd" id="delivery">
+  <span class="pmd__glow" aria-hidden="true"></span>
+  <div class="container">
+    <header class="pmd__head">
+      <span class="pmd__kicker" data-i18n="delivery.kicker">Product Management</span>
+      <h2 class="section-title pmd__title" data-i18n="delivery.title">From backlog to go-live.</h2>
+      <p class="pmd__intro" data-i18n="delivery.intro">
+        A product does not ship because the code is finished. It ships because someone decided what
+        went in, who tested it, and when it was ready to meet real users. That is the part I own.
+      </p>
+    </header>
+
+    <!-- Boucle agile : ce qui tourne en continu pendant la phase de développement -->
+    <div class="pmd__top">
+      <div class="pmloop" aria-hidden="true">
+        <svg class="pmloop__ring" viewBox="0 0 220 220">
+          <circle cx="110" cy="110" r="84" fill="none" stroke="rgba(252,255,64,.22)" stroke-width="1.5" stroke-dasharray="4 9" stroke-linecap="round" />
+          <circle class="pmloop__arc" cx="110" cy="110" r="84" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <span class="pmloop__core">
+          <span class="pmloop__core-top">Agile</span>
+          <span class="pmloop__core-bot">loop</span>
+        </span>
+        {loop.map((l, i) => (
+          <span class="pmloop__node" style={`--a:${i * 90}deg`}><span>{l}</span></span>
+        ))}
+      </div>
+
+      <div class="pmd__aside">
+        <h3 class="pmd__aside-title" data-i18n="delivery.loopTitle">Two levels, at the same time</h3>
+        <p data-i18n="delivery.loopText">
+          The board, where tasks move day to day and the team knows what it is doing this week.
+          And the macro plan above it, which runs from the first ticket to the day the last store
+          is trained. Losing sight of either one is how projects quietly slip.
+        </p>
+      </div>
+    </div>
+
+    <!-- Rail des phases -->
+    <ol class="pmrail">
+      {phases.map((p) => (
+        <li class="pmstep">
+          <div class="pmstep__marker" aria-hidden="true">
+            <span class="pmstep__dot"></span>
+            <span class="pmstep__line"></span>
+          </div>
+          <span class="pmstep__n">{p.n}</span>
+          <h3 class="pmstep__name">{p.name}</h3>
+          <p class="pmstep__text" data-i18n={`${p.i18n}.text`}>{p.text}</p>
+          <ul class="pmstep__chips">
+            {p.chips.map((c) => <li class="chip chip--dark">{c}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .pmd { position: relative; overflow: hidden; background: var(--bg); padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .pmd__glow {
+    position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(44% 54% at 12% 10%, rgba(252,255,64,.11), transparent 70%),
+      radial-gradient(40% 50% at 92% 82%, rgba(95,217,255,.09), transparent 72%);
+  }
+  .pmd .container { position: relative; z-index: 1; }
+
+  .pmd__head { max-width: 720px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .pmd__kicker {
+    display: inline-block; margin-bottom: 18px;
+    font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--primary);
+  }
+  .pmd__title { color: var(--white); }
+  .pmd__intro { margin-top: 20px; font-size: 18px; line-height: 1.65; color: rgba(255,255,255,.62); }
+
+  /* ---------- Boucle agile ---------- */
+  .pmd__top {
+    display: grid; grid-template-columns: 300px minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 5rem); align-items: center;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .pmloop { position: relative; width: 300px; height: 300px; }
+  .pmloop__ring { position: absolute; inset: 0; width: 100%; height: 100%; }
+  /* L'arc jaune tourne lentement : la boucle est vivante, pas un schéma figé */
+  .pmloop__arc {
+    stroke-dasharray: 60 468;
+    transform-origin: 50% 50%;
+    animation: pmspin 7s linear infinite;
+  }
+  @keyframes pmspin { to { transform: rotate(360deg); } }
+
+  .pmloop__core {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    font-family: var(--font); font-weight: 300; letter-spacing: -.02em; line-height: 1.05;
+  }
+  .pmloop__core-top { font-size: 1.9rem; color: var(--white); }
+  .pmloop__core-bot { font-size: 1.9rem; color: var(--primary); }
+
+  /* Chaque étiquette est posée sur le cercle, puis redressée pour rester lisible */
+  .pmloop__node {
+    position: absolute; top: 50%; left: 50%;
+    transform: rotate(var(--a)) translateY(-115px) rotate(calc(-1 * var(--a)));
+  }
+  .pmloop__node span {
+    display: inline-block; transform: translate(-50%, -50%);
+    white-space: nowrap;
+    font-size: 13px; letter-spacing: .02em; color: rgba(255,255,255,.82);
+    background: #1d1d1d; border: 1px solid rgba(252,255,64,.3);
+    padding: 7px 14px; border-radius: 999px;
+  }
+
+  .pmd__aside-title {
+    font-family: var(--font); font-weight: 400; letter-spacing: -.02em;
+    font-size: clamp(1.3rem, 2.2vw, 1.75rem); color: var(--white);
+  }
+  .pmd__aside p { margin-top: 16px; font-size: 17px; line-height: 1.68; color: rgba(255,255,255,.6); max-width: 54ch; }
+
+  /* ---------- Rail des phases ---------- */
+  .pmrail { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+  .pmstep { position: relative; padding-top: 34px; }
+
+  /* Ligne continue entre les phases, avec un point par étape */
+  .pmstep__marker { position: absolute; top: 5px; left: 0; right: -20px; height: 12px; }
+  .pmstep__dot {
+    position: absolute; left: 0; top: 2px;
+    width: 9px; height: 9px; border-radius: 50%; background: var(--primary);
+  }
+  .pmstep__line {
+    position: absolute; left: 9px; right: 0; top: 6px;
+    height: 1px; background: rgba(252,255,64,.28);
+  }
+  /* La dernière étape termine en pointe de flèche */
+  .pmstep:last-child .pmstep__marker { right: 0; }
+  .pmstep:last-child .pmstep__line::after {
+    content: ""; position: absolute; right: 0; top: -3px;
+    border-left: 7px solid rgba(252,255,64,.5);
+    border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent;
+  }
+
+  .pmstep__n {
+    font-family: var(--font); font-weight: 300; font-size: 13px;
+    letter-spacing: .1em; color: rgba(252,255,64,.55);
+  }
+  .pmstep__name {
+    margin-top: 8px;
+    font-family: var(--font); font-weight: 400; letter-spacing: -.02em;
+    font-size: clamp(1.2rem, 1.8vw, 1.5rem); color: var(--white);
+  }
+  .pmstep__text { margin-top: 14px; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.58); }
+  .pmstep__chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+
+  @media (max-width: 1024px) {
+    .pmd__top { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    .pmd__aside p { margin-inline: auto; }
+    .pmrail { grid-template-columns: repeat(2, 1fr); gap: 32px 20px; }
+    .pmstep:nth-child(2) .pmstep__marker { right: 0; }
+  }
+  @media (max-width: 620px) {
+    .pmrail { grid-template-columns: 1fr; }
+    .pmstep__marker { right: 0; }
+    .pmloop { width: 270px; height: 270px; }
+    .pmloop__node { transform: rotate(var(--a)) translateY(-104px) rotate(calc(-1 * var(--a))); }
+  }
+  @media (prefers-reduced-motion: reduce) { .pmloop__arc { animation: none; } }
+</style>
