@@ -41,7 +41,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
 
     "delivery.kicker": "Product Management",
     "delivery.title": "From backlog to go-live.",
-    "delivery.intro": "A product does not ship because the code is finished. It ships because someone decided what went in, who tested it, and when it was ready to meet real users. That is the part I own.",
+    "delivery.intro": "Building a product is one half of the job. Getting it used is the other. That second half is mine: what makes the first release, who tests it before everyone else, and how a team that never asked for a new tool ends up relying on it.",
     "delivery.loopTitle": "Two levels, at the same time",
     "delivery.loopText": "The board, where tasks move day to day and the team knows what it is doing this week. And the macro plan above it, which runs from the first ticket to the day the last store is trained. Losing sight of either one is how projects quietly slip.",
     "delivery.dev.text": "Scope first: which features genuinely belong in the MVP, and which can wait for the next release. Then the day-to-day, and supporting the developers through integrations and migrations.",
@@ -127,7 +127,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
 
     "delivery.kicker": "Product Management",
     "delivery.title": "Du backlog à la mise en production.",
-    "delivery.intro": "Un produit ne sort pas parce que le code est fini. Il sort parce que quelqu'un a tranché ce qui entrait dedans, qui le testait, et à quel moment il était prêt pour de vrais utilisateurs. C'est cette partie-là que je porte.",
+    "delivery.intro": "Construire un produit, c'est la moitié du travail. Le faire adopter, c'est l'autre moitié. Cette seconde moitié est la mienne : ce qui part dans la première version, qui la teste avant tout le monde, et comment une équipe qui ne demandait pas de nouvel outil finit par ne plus s'en passer.",
     "delivery.loopTitle": "Deux niveaux à la fois",
     "delivery.loopText": "Le board, où les tâches avancent au jour le jour et où l'équipe sait ce qu'elle fait cette semaine. Et au-dessus, le plan macro, qui va du premier ticket au jour où le dernier magasin est formé. Perdre l'un des deux de vue, c'est comme ça que les projets dérapent sans bruit.",
     "delivery.dev.text": "Cadrer d'abord : quelles fonctionnalités ont vraiment leur place dans le MVP, et lesquelles attendront la version suivante. Ensuite le quotidien, et l'accompagnement des développeurs sur les intégrations et les migrations.",
@@ -214,7 +214,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
 
     "delivery.kicker": "Product Management",
     "delivery.title": "Del backlog a la puesta en producción.",
-    "delivery.intro": "Un producto no sale porque el código esté terminado. Sale porque alguien decidió qué entraba, quién lo probaba y cuándo estaba listo para usuarios reales. Esa es la parte que llevo yo.",
+    "delivery.intro": "Construir un producto es la mitad del trabajo. Conseguir que se use es la otra mitad. Esa segunda mitad es la mía: qué entra en la primera versión, quién la prueba antes que nadie, y cómo un equipo que no pedía una herramienta nueva acaba sin poder prescindir de ella.",
     "delivery.loopTitle": "Dos niveles a la vez",
     "delivery.loopText": "El tablero, donde las tareas avanzan día a día y el equipo sabe qué está haciendo esta semana. Y por encima, el plan macro, que va del primer ticket al día en que se forma la última tienda. Perder de vista cualquiera de los dos es como los proyectos se desvían sin hacer ruido.",
     "delivery.dev.text": "Primero el alcance: qué funcionalidades pertenecen de verdad al MVP y cuáles pueden esperar a la siguiente versión. Después el día a día, y el acompañamiento a los desarrolladores en integraciones y migraciones.",
@@ -300,7 +300,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
 
     "delivery.kicker": "产品管理",
     "delivery.title": "从 backlog 到正式上线。",
-    "delivery.intro": "产品能上线，不是因为代码写完了，而是因为有人决定了做什么、由谁来测，以及什么时候可以交到真实用户手上。这部分由我负责。",
+    "delivery.intro": "把产品做出来只是一半，让它真正被用起来是另一半。我负责的是后面这一半：第一个版本里放什么、由谁先来测，以及一个原本并不想要新工具的团队，最后怎么会离不开它。",
     "delivery.loopTitle": "两个层面，同时推进",
     "delivery.loopText": "一边是看板，任务每天往前走，团队清楚这周在做什么；一边是更高一层的整体计划，从第一张工单一直到最后一家门店完成培训。任何一边失焦，项目就会悄悄滑坡。",
     "delivery.dev.text": "先定范围：哪些功能真正属于 MVP，哪些可以留到下一个版本。然后是日常推进，以及在集成和迁移上支持开发团队。",
