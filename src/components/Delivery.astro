@@ -10,25 +10,25 @@ const phases = [
     n: "01",
     name: "Development",
     i18n: "delivery.dev",
-    text: "Scope first: which features genuinely belong in the MVP, and which can wait for the next release. Then the day-to-day, and supporting the developers through integrations and migrations.",
+    text: "What belongs in the first release, and what waits. Then the sprints, with the developers.",
   },
   {
     n: "02",
     name: "UAT",
     i18n: "delivery.uat",
-    text: "Choosing the right key users matters more than the test plan. I find the people inside the business who will actually live with the tool, frame what they test, and turn their feedback into a prioritised list.",
+    text: "Pick the right testers, not just available ones. What they report becomes the fix list.",
   },
   {
     n: "03",
     name: "Pilot",
     i18n: "delivery.pilot",
-    text: "A controlled release to one department before everyone else. It is the last place to catch what only ever shows up in real operations.",
+    text: "One department goes first. Real operations find what testing never does.",
   },
   {
     n: "04",
     name: "Go Live",
     i18n: "delivery.golive",
-    text: "Full rollout, and the training that makes it stick. A tool nobody knows how to use has not shipped yet.",
+    text: "Everyone gets it, and everyone gets trained. Otherwise it is only deployed.",
   },
 ];
 ---
@@ -40,7 +40,8 @@ const phases = [
       <span class="pmd__kicker" data-i18n="delivery.kicker">Product Management</span>
       <h2 class="section-title pmd__title" data-i18n="delivery.title">From backlog to go-live.</h2>
       <p class="pmd__intro" data-i18n="delivery.intro">
-        Building a product is one half of the job. Getting it used is the other. That second half is mine: what makes the first release, who tests it before everyone else, and how a team that never asked for a new tool ends up relying on it.
+        I take a product from a backlog to the day a team actually uses it. Deciding what ships
+        first, choosing who tests it, and making sure the people on the floor know what to do with it.
       </p>
     </header>
 
@@ -56,16 +57,16 @@ const phases = [
           <span class="pmloop__core-bot">loop</span>
         </span>
         {loop.map((l, i) => (
-          <span class="pmloop__node" style={`--a:${i * 90}deg`}><span>{l}</span></span>
+          <span class:list={["pmloop__node", `pmloop__node--${["top", "right", "bottom", "left"][i]}`]}>{l}</span>
         ))}
       </div>
 
       <div class="pmd__aside">
         <h3 class="pmd__aside-title" data-i18n="delivery.loopTitle">Two levels, at the same time</h3>
         <p data-i18n="delivery.loopText">
-          The board, where tasks move day to day and the team knows what it is doing this week.
-          And the macro plan above it, which runs from the first ticket to the day the last store
-          is trained. Losing sight of either one is how projects quietly slip.
+          Day to day I run the board with the developers: backlog, sprints, stand-ups. Above it sits
+          the project plan, with the dates the business is waiting on. One tells the team what to do
+          this week. The other tells everyone else when to expect it.
         </p>
       </div>
     </div>
@@ -134,17 +135,17 @@ const phases = [
   .pmloop__core-top { font-size: 1.9rem; color: var(--white); }
   .pmloop__core-bot { font-size: 1.9rem; color: var(--primary); }
 
-  /* Chaque étiquette est posée sur le cercle, puis redressée pour rester lisible */
+  /* Positions explicites : une rotation uniforme ramenait les étiquettes
+     latérales à l'intérieur du cercle, où l'arc animé les traversait. */
   .pmloop__node {
-    position: absolute; top: 50%; left: 50%;
-    transform: rotate(var(--a)) translateY(-115px) rotate(calc(-1 * var(--a)));
-  }
-  .pmloop__node span {
-    display: inline-block; transform: translate(-50%, -50%);
-    white-space: nowrap;
-    font-size: 13.5px; letter-spacing: .06em; text-transform: uppercase;
+    position: absolute;
+    font-size: 13px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.35;
     color: rgba(255,255,255,.62);
   }
+  .pmloop__node--top { bottom: calc(50% + 104px); left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .pmloop__node--bottom { top: calc(50% + 104px); left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .pmloop__node--right { left: calc(50% + 108px); top: 50%; transform: translateY(-50%); max-width: 84px; }
+  .pmloop__node--left { right: calc(50% + 108px); top: 50%; transform: translateY(-50%); text-align: right; white-space: nowrap; }
 
   .pmd__aside-title {
     font-family: var(--font); font-weight: 400; letter-spacing: -.02em;
@@ -194,8 +195,7 @@ const phases = [
   @media (max-width: 620px) {
     .pmrail { grid-template-columns: 1fr; }
     .pmstep__marker { right: 0; }
-    .pmloop { width: 270px; height: 270px; }
-    .pmloop__node { transform: rotate(var(--a)) translateY(-104px) rotate(calc(-1 * var(--a))); }
+    .pmloop { width: 264px; height: 264px; }
   }
   @media (prefers-reduced-motion: reduce) { .pmloop__arc { animation: none; } }
 </style>
