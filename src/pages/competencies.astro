@@ -49,11 +49,13 @@ const pm = [
           </div>
           {uxui.map((c) => (
             <article class="svc-card">
-              <span class="svc-card__glow" aria-hidden="true"></span>
-              <img class="svc-card__illus" src={`/assets/illus/${c.img}`} alt="" aria-hidden="true" loading="lazy" />
-              <div class="svc-card__body">
-                <p class="svc-card__desc">{c.desc}</p>
-                <h3 class="svc-card__title">{c.title}</h3>
+              <div class="svc-card__panel">
+                <span class="svc-card__glow" aria-hidden="true"></span>
+                <img class="svc-card__illus" src={`/assets/illus/${c.img}`} alt="" aria-hidden="true" loading="lazy" />
+                <div class="svc-card__body">
+                  <p class="svc-card__desc">{c.desc}</p>
+                  <h3 class="svc-card__title">{c.title}</h3>
+                </div>
               </div>
             </article>
           ))}
@@ -74,11 +76,13 @@ const pm = [
           </div>
           {pm.map((c) => (
             <article class="svc-card">
-              <span class="svc-card__glow" aria-hidden="true"></span>
-              <img class="svc-card__illus" src={`/assets/illus/${c.img}`} alt="" aria-hidden="true" loading="lazy" />
-              <div class="svc-card__body">
-                <p class="svc-card__desc">{c.desc}</p>
-                <h3 class="svc-card__title">{c.title}</h3>
+              <div class="svc-card__panel">
+                <span class="svc-card__glow" aria-hidden="true"></span>
+                <img class="svc-card__illus" src={`/assets/illus/${c.img}`} alt="" aria-hidden="true" loading="lazy" />
+                <div class="svc-card__body">
+                  <p class="svc-card__desc">{c.desc}</p>
+                  <h3 class="svc-card__title">{c.title}</h3>
+                </div>
               </div>
             </article>
           ))}
@@ -104,11 +108,14 @@ const pm = [
   .svc__cta .btn { padding: 20px 24px; }
 
   /* --- Cartes services (fidèles Figma : glassy + double halo "Planet") --- */
-  .svc-card {
-    position: relative; overflow: hidden;
+  /* La carte reste fixe et capte le survol ; seul le panneau bouge. Sinon la carte
+     se dérobe sous le curseur au bord bas et le survol clignote. */
+  .svc-card { height: 385px; }
+  .svc-card__panel {
+    position: relative; overflow: hidden; isolation: isolate;
     background: rgba(255,255,255,0.04);
     border-radius: 32px;
-    height: 385px;
+    height: 100%;
     display: flex; flex-direction: column; justify-content: flex-end;
     padding: 40px;
     transition: transform .45s cubic-bezier(.22,1,.36,1);
@@ -129,14 +136,14 @@ const pm = [
         rgba(120, 130, 8, 0.10) 65%,
         transparent 80%);
     filter: blur(28px);
-    transition: opacity .5s ease, transform .6s cubic-bezier(.22,1,.36,1);
+    transition: opacity .4s ease;
     pointer-events: none;
   }
 
   .svc-card__illus {
     position: absolute; inset: 0; width: 100%; height: 100%;
     object-fit: cover;
-    transition: transform .55s cubic-bezier(.22,1,.36,1), filter .4s ease, opacity .4s ease;
+    transition: transform .55s cubic-bezier(.22,1,.36,1), opacity .3s ease;
     pointer-events: none;
   }
 
@@ -144,19 +151,20 @@ const pm = [
   .svc-card__title {
     font-family: var(--font); font-weight: 300;
     font-size: clamp(1.6rem, 2.6vw, 2.1rem); line-height: 1.1; color: var(--white);
-    transition: color .4s ease;
   }
+  /* Posée au-dessus du titre, hors flux : aucun recalcul de hauteur pendant l'animation */
   .svc-card__desc {
+    position: absolute; left: 0; right: 0; bottom: 100%; margin-bottom: 14px;
     color: rgba(255,255,255,.85); font-size: 16px; line-height: 1.5;
-    max-height: 0; opacity: 0; overflow: hidden; margin-bottom: 0;
-    transition: max-height .5s cubic-bezier(.22,1,.36,1), opacity .4s ease, margin-bottom .5s ease;
+    opacity: 0; transform: translateY(10px); pointer-events: none;
+    transition: opacity .3s ease, transform .45s cubic-bezier(.22,1,.36,1);
   }
 
   /* Hover — sobre : l'illustration s'efface, le texte blanc prend sa place */
-  .svc-card:hover { transform: translateY(-6px); }
-  .svc-card:hover .svc-card__glow { opacity: .55; transform: translateY(3%) scale(1.05); }
-  .svc-card:hover .svc-card__illus { transform: translate(3%, -2%) scale(1.03); opacity: .05; }
-  .svc-card:hover .svc-card__desc { max-height: 180px; opacity: 1; margin-bottom: 14px; }
+  .svc-card:hover .svc-card__panel { transform: translateY(-6px); }
+  .svc-card:hover .svc-card__glow { opacity: .55; }
+  .svc-card:hover .svc-card__illus { transform: translate(3%, -2%) scale(1.03); opacity: 0; }
+  .svc-card:hover .svc-card__desc { opacity: 1; transform: translateY(0); }
 
   @media (max-width: 900px) {
     .svc__grid { grid-template-columns: repeat(2, 1fr); }
