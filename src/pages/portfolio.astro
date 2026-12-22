@@ -503,6 +503,11 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
   }
   .pmodal::backdrop { background: rgba(10,10,10,.72); backdrop-filter: blur(6px); }
   .pmodal__inner { overflow-y: auto; max-height: min(86vh, 900px); padding: clamp(28px, 4vw, 52px); }
+  /* Le bouton de fermeture est en position absolue : sur petit écran il
+     recouvrait le badge de catégorie. On démarre le contenu en dessous. */
+  @media (max-width: 860px) {
+    .pmodal__inner { padding-top: 78px; }
+  }
   .pmodal__title {
     font-family: var(--font); font-weight: 300; letter-spacing: -.02em;
     font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.15; color: var(--white); margin-top: 18px;
@@ -627,13 +632,18 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
   document.querySelectorAll("[data-open]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const dlg = document.getElementById(`modal-${btn.getAttribute("data-open")}`);
-      if (dlg instanceof HTMLDialogElement) dlg.showModal();
+      if (dlg instanceof HTMLDialogElement) {
+        dlg.showModal();
+        document.body.style.overflow = "hidden";
+      }
     });
   });
 
   document.querySelectorAll(".pmodal").forEach((dlg) => {
     if (!(dlg instanceof HTMLDialogElement)) return;
     dlg.querySelector("[data-close]")?.addEventListener("click", () => dlg.close());
+    // close() couvre aussi la touche Échap, qu'on n'intercepte pas nous-mêmes
+    dlg.addEventListener("close", () => { document.body.style.overflow = ""; });
     // clic sur le fond (hors de la zone de contenu) = fermeture
     dlg.addEventListener("click", (e) => {
       if (e.target === dlg) dlg.close();

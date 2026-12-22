@@ -174,8 +174,9 @@ const cleaning = [
         </header>
 
         <figure class="dwh-fig">
-          <img src="/assets/projects/dw-dataflow.webp" alt="Data flow diagram: CRM and ERP sources feeding the Bronze, Silver and Gold layers, ending in fact_sales, dim_customers and dim_products" width="1431" height="888" loading="lazy" />
+          <div class="dwh-fig__scroll"><img src="/assets/projects/dw-dataflow.webp" alt="Data flow diagram: CRM and ERP sources feeding the Bronze, Silver and Gold layers, ending in fact_sales, dim_customers and dim_products" width="1431" height="888" loading="lazy" /></div>
           <figcaption>Data flow: six source tables from two systems, tracked through all three layers.</figcaption>
+          <p class="dwh-fig__hint">Scroll sideways to explore the full diagram.</p>
         </figure>
 
         <div class="dwh-layers">
@@ -289,8 +290,9 @@ const cleaning = [
         </header>
 
         <figure class="dwh-fig dwh-fig--dark">
-          <img src="/assets/projects/dw-integration.webp" alt="Integration model showing how the CRM and ERP tables relate through customer and product keys" width="1130" height="583" loading="lazy" />
+          <div class="dwh-fig__scroll"><img src="/assets/projects/dw-integration.webp" alt="Integration model showing how the CRM and ERP tables relate through customer and product keys" width="1130" height="583" loading="lazy" /></div>
           <figcaption>Integration model: which tables connect, and on which keys, across CRM and ERP.</figcaption>
+          <p class="dwh-fig__hint">Scroll sideways to explore the full diagram.</p>
         </figure>
 
         <div class="dwh-twocol">
@@ -309,8 +311,9 @@ const cleaning = [
         </div>
 
         <figure class="dwh-fig dwh-fig--dark">
-          <img src="/assets/projects/dw-starschema.webp" alt="Sales Data Mart star schema: gold.fact_sales joined to gold.dim_customers and gold.dim_products" width="1429" height="756" loading="lazy" />
+          <div class="dwh-fig__scroll"><img src="/assets/projects/dw-starschema.webp" alt="Sales Data Mart star schema: gold.fact_sales joined to gold.dim_customers and gold.dim_products" width="1429" height="756" loading="lazy" /></div>
           <figcaption>The Sales Data Mart: one fact table, two dimensions, surrogate keys throughout.</figcaption>
+          <p class="dwh-fig__hint">Scroll sideways to explore the full diagram.</p>
         </figure>
       </div>
     </section>
@@ -366,6 +369,9 @@ const cleaning = [
 
   .dwh-back {
     display: inline-flex; align-items: center; gap: 9px;
+    /* padding vertical : sans lui le lien ne fait que 21px de haut,
+       sous le minimum tactile sur mobile */
+    padding-block: 10px;
     color: rgba(255,255,255,.55); font-size: 14px; text-decoration: none;
     margin-bottom: clamp(2rem, 4vw, 3rem);
     transition: color .25s, gap .25s;
@@ -445,11 +451,13 @@ const cleaning = [
 
   /* ---------- FIGURES ---------- */
   .dwh-fig { margin-block: clamp(2rem, 4vw, 3rem); }
+  .dwh-fig__scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 20px; }
   .dwh-fig img {
     width: 100%; height: auto; display: block;
     border-radius: 20px; border: 1px solid rgba(25,25,25,.10);
     background: #fff;
   }
+  .dwh-fig__hint { display: none; }
   .dwh-fig figcaption {
     margin-top: 14px; font-size: 14px; color: rgba(25,25,25,.5);
   }
@@ -571,6 +579,17 @@ const cleaning = [
   @media (max-width: 960px) {
     .dwh-layers, .dwh-steps, .dwh-conv, .dwh-twocol, .dwh-check__list { grid-template-columns: 1fr; }
     .dwh-grid { grid-template-columns: 1fr; gap: 1rem; }
+  }
+  /* Réduits à la largeur de l'écran, ces schémas techniques deviennent
+     illisibles : on les laisse à taille lisible et on fait défiler. */
+  @media (max-width: 720px) {
+    .dwh-fig__scroll { margin-inline: calc(var(--gutter, 24px) * -1); padding-inline: var(--gutter, 24px); }
+    .dwh-fig img { width: auto; max-width: none; height: 300px; border-radius: 14px; }
+    .dwh-fig__hint {
+      display: block; margin-top: 10px;
+      font-size: 13px; color: rgba(25,25,25,.45);
+    }
+    .dwh-fig--dark .dwh-fig__hint { color: rgba(255,255,255,.42); }
   }
   @media (max-width: 600px) {
     .dwh-facts { gap: 1.75rem 2.5rem; }
