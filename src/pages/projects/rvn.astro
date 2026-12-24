@@ -3,12 +3,9 @@
 import "../../styles/case.css";
 import Layout from "../../layouts/Layout.astro";
 import CaseHero from "../../components/case/CaseHero.astro";
-import MorningDemo from "../../components/case/MorningDemo.astro";
+import AppTour from "../../components/case/AppTour.astro";
 import Pipeline from "../../components/case/Pipeline.astro";
-import Choices from "../../components/case/Choices.astro";
-import Problems from "../../components/case/Problems.astro";
 import Prediction from "../../components/case/Prediction.astro";
-import Integrations from "../../components/case/Integrations.astro";
 import Takeaway from "../../components/case/Takeaway.astro";
 import DigCta from "../../components/DigCta.astro";
 import Footer from "../../components/Footer.astro";
@@ -45,12 +42,9 @@ import { rvn } from "../../data/apps";
       </div>
     </section>
 
-    <MorningDemo />
+    <AppTour {...rvn.tour} />
     <Pipeline />
-    <Choices {...rvn.choices} />
-    <Problems {...rvn.problems} />
     <Prediction />
-    <Integrations {...rvn.integrations} />
     <Takeaway {...rvn.takeaway} next={{ label: "See my other app, Handover", href: "/projects/handover" }} />
     <DigCta />
   </main>

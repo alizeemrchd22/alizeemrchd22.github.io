@@ -3,11 +3,7 @@
 import "../../styles/case.css";
 import Layout from "../../layouts/Layout.astro";
 import CaseHero from "../../components/case/CaseHero.astro";
-import ScoreDemo from "../../components/case/ScoreDemo.astro";
-import WhereItRuns from "../../components/case/WhereItRuns.astro";
-import Choices from "../../components/case/Choices.astro";
-import Problems from "../../components/case/Problems.astro";
-import Integrations from "../../components/case/Integrations.astro";
+import AppScreens from "../../components/case/AppScreens.astro";
 import Takeaway from "../../components/case/Takeaway.astro";
 import DigCta from "../../components/DigCta.astro";
 import Footer from "../../components/Footer.astro";
@@ -32,28 +28,19 @@ import { handover } from "../../data/apps";
   <main id="main">
     <CaseHero
       eyebrow={handover.eyebrow} title={handover.title} sub={handover.sub} ctas={handover.ctas} facts={handover.facts}
-      desktop="/assets/projects/handover-home.webp"
-      desktopAlt="Handover’s website: “Step behind the decks”, with one track fading into the next"
+      desktop="/assets/projects/handover-app.webp"
+      desktopAlt="The Handover app: the lesson picker, a turntable in relief with one block per lesson"
       phone="/assets/projects/handover-phone.webp"
     />
 
     <section class="cs-sec why">
       <div class="container why__grid">
-        <img class="why__img" src={handover.brief.image} alt={handover.brief.imageAlt} width="1200" height="796" loading="lazy" />
-        <div>
-          <h2 class="cs-lead">{handover.brief.lead}</h2>
-          <div class="cs-text why__text">{handover.brief.text.map((t) => <p>{t}</p>)}</div>
-        </div>
+        <h2 class="cs-lead">{handover.brief.lead}</h2>
+        <div class="cs-text">{handover.brief.text.map((t) => <p>{t}</p>)}</div>
       </div>
     </section>
 
-    <ScoreDemo />
-    <WhereItRuns />
-    <Choices {...handover.choices} />
-    <Problems {...handover.problems} />
-    <!-- Deux sections sombres de suite : un filet les sépare -->
-    <div class="container"><hr class="rule" /></div>
-    <Integrations {...handover.integrations} />
+    <AppScreens />
     <Takeaway {...handover.takeaway} next={{ label: "See my other app, RVN", href: "/projects/rvn" }} />
     <DigCta />
   </main>
@@ -62,9 +49,6 @@ import { handover } from "../../data/apps";
 
 <style>
   .why { padding-top: clamp(1.5rem, 3vw, 3rem); }
-  .why__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: center; }
-  .why__img { width: 100%; height: auto; border-radius: 32px; }
-  .why__text { margin-top: 26px; }
-  .rule { margin: 0; border: 0; border-top: 1px solid rgba(255,255,255,.12); }
-  @media (max-width: 860px) { .why__grid { grid-template-columns: minmax(0, 1fr); } .why__img { border-radius: 24px; } }
+  .why__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  @media (max-width: 860px) { .why__grid { grid-template-columns: minmax(0, 1fr); } }
 </style>

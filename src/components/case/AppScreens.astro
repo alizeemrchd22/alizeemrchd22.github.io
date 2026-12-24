@@ -1,0 +1,70 @@
+---
+// Handover : la vraie appli. Une leçon filmée avec son son, puis trois écrans.
+import { handover } from "../../data/apps";
+const { lesson, screens } = handover;
+---
+
+<section class="cs-sec cs-sec--light">
+  <div class="container">
+    <header class="cs-head">
+      <h2 class="cs-h2">{lesson.title}</h2>
+      <p class="cs-sub">{lesson.sub}</p>
+    </header>
+    <div class="film" id="film">
+      <video class="film__video" src={lesson.video} poster={lesson.poster} width="1440" height="900" preload="none" playsinline controls aria-label={lesson.alt}></video>
+      <button type="button" class="film__play btn btn--primary" hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>
+        {lesson.button}
+      </button>
+    </div>
+  </div>
+</section>
+
+<section class="cs-sec">
+  <div class="container">
+    <h2 class="cs-h2 scr__title">{screens.title}</h2>
+    <ul class="scr">
+      {screens.items.map((s) => (
+        <li>
+          <img src={s.image} alt={s.alt} width="1600" height="1000" loading="lazy" />
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .film { position: relative; border-radius: 24px; overflow: hidden; background: #0a0a0a; }
+  .film__video { display: block; width: 100%; height: auto; aspect-ratio: 1.6; }
+  .film__play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); gap: 14px; font-family: inherit; white-space: nowrap; box-shadow: 0 18px 50px rgba(0,0,0,.6); }
+  .film__play[hidden] { display: none; }
+
+  .scr__title { margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .scr { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.25rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 2.5rem); }
+  .scr li:first-child { grid-column: 1 / -1; }
+  .scr img { display: block; width: 100%; height: auto; border-radius: 18px; outline: 1px solid rgba(255,255,255,.12); outline-offset: -1px; }
+  .scr h3 { margin-top: 22px; font-weight: 400; font-size: clamp(1.25rem, 1.9vw, 1.55rem); color: var(--white); }
+  .scr p { margin-top: 8px; max-width: 56ch; font-size: 17px; line-height: 1.6; color: rgba(255,255,255,.68); }
+
+  @media (max-width: 700px) {
+    .film { border-radius: 14px; }
+    .scr { grid-template-columns: minmax(0, 1fr); }
+    .scr img { border-radius: 12px; }
+  }
+</style>
+
+<script>
+  // Un gros bouton pour lancer ; ensuite, les commandes habituelles de la vidéo.
+  const film = document.getElementById("film");
+  if (film) {
+    const video = film.querySelector("video")!;
+    const button = film.querySelector("button")!;
+    video.controls = false;
+    button.hidden = false;
+    button.addEventListener("click", () => { video.muted = false; video.volume = 1; void video.play(); });
+    video.addEventListener("play", () => { button.hidden = true; video.controls = true; video.focus(); });
+    video.addEventListener("ended", () => { video.controls = false; video.load(); button.hidden = false; });
+  }
+</script>

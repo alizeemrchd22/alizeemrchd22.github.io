@@ -6,13 +6,13 @@ const { title, text, chart, bars, link } = rvn.prediction;
 const max = Math.max(...bars.map((b) => b.value));
 ---
 
-<section class="cs-sec cs-sec--light">
+<section class="cs-sec pr-sec">
   <div class="container pr">
     <div>
       <h2 class="cs-h2">{title}</h2>
       <div class="cs-text pr__text">
         {text.map((t) => <p>{t}</p>)}
-        <a href={link.href} class="btn btn--outline-dark pr__link" target="_blank" rel="noopener noreferrer">{link.label} <Arrow /></a>
+        <a href={link.href} class="btn btn--outline pr__link" target="_blank" rel="noopener noreferrer">{link.label} <Arrow /></a>
       </div>
     </div>
     <figure class="pr__fig reveal">
@@ -33,10 +33,12 @@ const max = Math.max(...bars.map((b) => b.value));
 </section>
 
 <style>
+  /* Suit une autre section sombre : pas de double marge */
+  .pr-sec { padding-top: 0; }
   .pr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
   .pr__text { margin-top: 26px; }
   .pr__link { align-self: flex-start; margin-top: 12px; }
-  .pr__fig { margin: 0; padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: 32px; background: #191919; color: var(--white); }
+  .pr__fig { margin: 0; padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: 32px; background: #222; color: var(--white); }
   .pr__fig figcaption { font-size: 17px; color: rgba(255,255,255,.7); }
   .pr__fig ul { display: flex; flex-direction: column; gap: 30px; margin-top: 34px; }
   .pr__label { font-size: 17px; line-height: 1.4; }

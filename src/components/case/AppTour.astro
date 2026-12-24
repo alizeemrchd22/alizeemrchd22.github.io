@@ -1,0 +1,56 @@
+---
+// Visite de l'appli : une fonctionnalité, son vrai écran à côté. Textes dans src/data/apps.ts.
+import type { Tour } from "../../data/apps";
+
+const { title, sub, items } = Astro.props as Tour;
+const dir = "/assets/projects/app/";
+---
+
+<section class="cs-sec cs-sec--light">
+  <div class="container">
+    <header class="cs-head">
+      <h2 class="cs-h2">{title}</h2>
+      <p class="cs-sub">{sub}</p>
+    </header>
+    <ul class="tour">
+      {items.map((it) => (
+        <li class="tour__item">
+          <div class:list={["tour__shots", { "tour__shots--phones": it.phones }]}>
+            {it.shots.map((s) => (
+              <a href={`${dir}${s.src}`} target="_blank" rel="noopener" aria-label={`${s.alt} (open full size)`}>
+                <img src={`${dir}${s.src}`} alt="" width={it.phones ? 640 : 1600} height={it.phones ? 1313 : 1000} loading="lazy" />
+              </a>
+            ))}
+          </div>
+          <div class="tour__text">
+            <h3>{it.title}</h3>
+            <p>{it.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .tour { display: grid; gap: clamp(3.5rem, 7vw, 6.5rem); }
+  .tour__item { display: grid; grid-template-columns: minmax(0, 2.1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+  .tour__item:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr); }
+  .tour__item:nth-child(even) .tour__shots { order: 2; }
+  .tour__shots a { display: block; border-radius: 18px; }
+  .tour__shots a:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+  .tour__shots img { width: 100%; height: auto; border-radius: 18px; outline: 1px solid rgba(25,25,25,.12); outline-offset: -1px; }
+  .tour__shots--phones { display: grid; grid-template-columns: repeat(2, minmax(0, 270px)); justify-content: center; gap: clamp(1rem, 3vw, 2.5rem); }
+  .tour__shots--phones a, .tour__shots--phones img { border-radius: 28px; }
+  .tour__shots--phones a:nth-child(2) { margin-top: 56px; }
+  .tour__text h3 { font-weight: 400; font-size: clamp(1.35rem, 2.1vw, 1.7rem); line-height: 1.25; letter-spacing: -.01em; color: var(--ink); text-wrap: balance; }
+  .tour__text p { margin-top: 14px; font-size: 17px; line-height: 1.65; color: rgba(25,25,25,.72); }
+
+  @media (max-width: 860px) {
+    .tour__item, .tour__item:nth-child(even) { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .tour__item:nth-child(even) .tour__shots { order: 0; }
+    .tour__shots img { border-radius: 12px; }
+    .tour__shots--phones a, .tour__shots--phones img { border-radius: 20px; }
+    .tour__shots--phones a:nth-child(2) { margin-top: 28px; }
+  }
+</style>

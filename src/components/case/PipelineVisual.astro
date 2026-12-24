@@ -1,0 +1,89 @@
+---
+// Ce que devient la donnée à chaque étape du trajet. Vrais écrans quand l'étape
+// en a un ; sinon un petit exemple avec des valeurs inventées.
+const { step } = Astro.props as { step: string };
+const dir = "/assets/projects/app/";
+const days = [
+  ["Mon", "64", "7h 40", "Low"],
+  ["Tue", "61", "7h 05", "High"],
+  ["Wed", "66", "8h 10", "Medium"],
+];
+---
+
+<div class:list={["pv", `pv--${step.toLowerCase()}`]}>
+  {step === "Sources" && <img class="pv__sheet" src={`${dir}rvn-checkin.webp`} alt="The morning check-in: mood chips from “Rock bottom” to “On top of the world”" width="640" height="1313" loading="lazy" />}
+
+  {step === "Raw" && (
+    <ul class="pv__files">
+      <li><span>morning-run.fit<small>9f2c 41ab … e07d</small></span><b>Saved</b></li>
+      <li class="is-same"><span>morning-run.fit<small>9f2c 41ab … e07d</small></span><b>Already there</b></li>
+    </ul>
+  )}
+
+  {step === "App" && (
+    <div class="pv__merge">
+      <p class="pv__from"><span>Garmin</span><span>Strava</span></p>
+      <svg viewBox="0 0 200 40" aria-hidden="true"><path d="M50 0C50 28 100 12 100 40M150 0C150 28 100 12 100 40" /></svg>
+      <p class="pv__run"><span>Easy run<small>9.9 km, 58 min</small></span><b>Counted once</b></p>
+    </div>
+  )}
+
+  {step === "Analytics" && (
+    <table>
+      <thead><tr><th>Day</th><th>HRV</th><th>Sleep</th><th>Load</th></tr></thead>
+      <tbody>{days.map((d) => <tr>{d.map((c) => <td>{c}</td>)}</tr>)}</tbody>
+    </table>
+  )}
+
+  {step === "Engine" && <img class="pv__call" src={`${dir}rvn-call.webp`} alt="Today’s call in the app: Go, all signals in range, with the version of the rules next to the title" width="760" height="454" loading="lazy" />}
+
+  {step === "Screens" && (
+    <>
+      <img class="pv__desktop" src={`${dir}rvn-home.webp`} alt="The home page of RVN on a computer" width="1600" height="1000" loading="lazy" />
+      <img class="pv__phone" src={`${dir}rvn-today-phone.webp`} alt="The same page on a phone" width="640" height="1313" loading="lazy" />
+    </>
+  )}
+</div>
+
+<style>
+  /* Fond et couleurs de l'appli, pour que l'exemple et les vrais écrans se ressemblent */
+  .pv {
+    position: relative; overflow: hidden; height: 300px; border-radius: 22px;
+    display: grid; place-items: center; padding: 28px;
+    background: linear-gradient(160deg, #e4f5bd, #eef1ea 55%); color: #1d1b1c;
+  }
+  .pv img { height: auto; }
+  .pv small { display: block; margin-top: 2px; font-size: 14px; color: #5d5a5b; }
+  .pv b { flex: none; padding: 5px 12px; border-radius: 99px; background: #c7fb3c; font-size: 14px; font-weight: 500; }
+  /* La découpe enlève le fond flouté au-dessus de la feuille */
+  .pv__sheet { position: absolute; top: -10px; left: 50%; width: 270px; margin-left: -135px; clip-path: inset(44px 0 0 round 20px); }
+  .pv__call { width: min(100%, 420px); border-radius: 22px; }
+  .pv__desktop { position: absolute; top: 34px; left: 28px; width: 88%; max-width: none; border-radius: 12px; }
+  .pv__phone { position: absolute; top: 74px; right: 28px; width: 128px; border-radius: 16px; border: 4px solid #1d1b1c; }
+
+  .pv__files { width: min(100%, 380px); display: grid; gap: 12px; }
+  .pv__files li, .pv__run { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; border-radius: 18px; background: #fff; font-size: 17px; line-height: 1.35; }
+  .pv__files .is-same { background: none; outline: 1.5px dashed #8b8f83; outline-offset: -1.5px; }
+  .pv__files .is-same b { background: #dcdfd6; }
+
+  .pv__merge { width: min(100%, 380px); }
+  .pv__from { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: center; }
+  .pv__from span { padding: 12px; border-radius: 99px; background: #1d1b1c; color: #fff; font-size: 16px; }
+  .pv__merge svg { display: block; width: 100%; height: 56px; }
+  .pv__merge path { fill: none; stroke: #1d1b1c; stroke-width: 2; vector-effect: non-scaling-stroke; }
+
+  .pv table { width: min(100%, 400px); border-collapse: collapse; background: #fff; border-radius: 18px; overflow: hidden; font-size: 16px; }
+  .pv th, .pv td { padding: 13px 16px; text-align: left; font-weight: 400; }
+  .pv th { font-size: 14px; color: #5d5a5b; }
+  .pv tbody tr { border-top: 1px solid #e6e8e1; }
+  .pv tbody tr:last-child { background: #c7fb3c; }
+
+  @media (max-width: 760px) {
+    .pv { height: 270px; padding: 18px; }
+    .pv__desktop { left: 18px; }
+    .pv__phone { right: 16px; width: 112px; }
+    .pv__files li, .pv__run { padding: 14px; font-size: 16px; }
+    .pv b { padding: 5px 10px; font-size: 13px; }
+    .pv th, .pv td { padding: 12px 10px; }
+  }
+</style>

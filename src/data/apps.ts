@@ -5,15 +5,11 @@
 //  À ne pas écrire : « plus précis que Garmin », « validé par un DJ ».
 // =============================================================
 
-export interface Choice { need: string; choice: string; instead: string; why: string }
-export interface Problem { title: string; problem: string; answer: string }
-export interface Integration { name: string; text: string; status: "live" | "built" | "next" }
-
-export const STATUS: Record<Integration["status"], string> = {
-  live: "Live",
-  built: "Built, not released",
-  next: "Next",
-};
+export interface Tour {
+  title: string;
+  sub: string;
+  items: { title: string; text: string; phones?: boolean; shots: { src: string; alt: string }[] }[];
+}
 
 // --- Cartes « My latest developments » (accueil et /portfolio) ---
 export const apps = [
@@ -41,7 +37,7 @@ export const apps = [
 //  RVN
 // =============================================================
 export const rvn = {
-  meta: "RVN, my training app for runners and triathletes: architecture, technical choices, integrations, hosting and what I learned.",
+  meta: "RVN, my training app for runners and triathletes: the real screens, how the data travels, and how I test its race predictions.",
   eyebrow: "My own app · Full-stack and data · Since September 2026",
   title: "A training plan that adapts to your day.",
   sub: "RVN reads your training, your nights and how you feel, then keeps, moves or swaps the session you had planned. It always tells you why.",
@@ -62,58 +58,41 @@ export const rvn = {
       "So I built the app I wanted: product, design, data model, training engine and deployment. It runs in production, by invitation for now, and I train with it.",
     ],
   },
-  morning: {
-    title: "Same plan, different morning",
-    sub: "Tuesday’s plan never changes: run, 50 minutes, zone 4. Pick how the athlete wakes up and see what the engine does with it.",
-    note: "Answers computed by the RVN engine, for a made-up athlete.",
-    planned: "Run, 50 min, zone 4",
-    // Sorties réelles du moteur (rvn-website/src/data/site.json, règle adapt@5)
-    options: [
-      { label: "Good morning", signals: [], verdict: "Go", session: "Run, 50 min, zone 4", when: "Today", why: "All signals in range: go as planned." },
-      { label: "Stressful week", signals: ["Tiredness 4 of 5", "Heavy workload"], verdict: "Moved", session: "Run, 50 min, zone 4", when: "Wednesday", why: "Key session moved to Wednesday: recover first." },
-      { label: "Sore shin", signals: ["Pain: shin"], verdict: "Swapped", session: "Swim, 50 min, zone 4", when: "Today", why: "Keep the cardio, spare the shin: swim instead at the same effort." },
-      { label: "Shin still sore, day 2", signals: ["Pain: shin, second day"], verdict: "Protected", session: "Swim, 50 min, zone 2", when: "Today", why: "Protect the shin: swim instead, easy effort only." },
+  // Captures du 25 décembre 2026 : version en production (5494e79), base locale jetable, athlète fictive.
+  // Ne jamais les refaire depuis le compte d'Alizée : ce sont des données de santé.
+  tour: {
+    title: "Inside the app",
+    sub: "Real screens, filled with a made-up athlete. Select one to see it full size.",
+    items: [
+      { title: "The whole week on one page", text: "Sessions done and planned, sleep, steps, volume by sport and training load. The call for today sits right next to them.",
+        shots: [{ src: "rvn-home.webp", alt: "RVN’s home page: the week, the volume by sport, the training load and today’s call" }] },
+      { title: "A check-in, then the call", text: "You say how you feel in a few taps, and everything is optional. RVN answers with one session and the signals behind it.", phones: true,
+        shots: [{ src: "rvn-checkin.webp", alt: "The check-in on a phone: how I feel today" }, { src: "rvn-today-phone.webp", alt: "Today’s call on a phone, with its reasons" }] },
+      { title: "The cycle, without false precision", text: "Phase, next period and fertile window. Forecast days are paler than the days you logged, and a gauge shows how precise the estimate is.",
+        shots: [{ src: "rvn-cycle.webp", alt: "The cycle page: a ring of days, the current phase and the precision of the estimate" }] },
+      { title: "Training and life on one calendar", text: "Sessions, races, life constraints and cycle share the same month. Each layer can be switched off.",
+        shots: [{ src: "rvn-calendar.webp", alt: "The calendar: sessions, races, life constraints and cycle in one month" }] },
+      { title: "A load you can follow", text: "The last 7 days against the last 28, day by day, so a sudden jump in training is easy to see.",
+        shots: [{ src: "rvn-load.webp", alt: "The load page: acute and chronic load over 90 days, and their ratio" }] },
     ],
-  },
+  } as Tour,
   pipeline: {
     title: "From a watch file to a decision",
     sub: "Data only moves one way. Each layer can be rebuilt from the one before it, so a bug in a formula never damages what the watch recorded.",
     steps: [
-      { name: "Sources", tech: "Garmin, Apple Watch, Strava archive, check-in", text: "Sessions, sleep, heart rate variability and steps come from the watch. Pain, mood, workload and cycle come from a short morning check-in, because no watch can see them." },
-      { name: "Raw", tech: "SHA-256, file registry", text: "Every file is kept as it arrived, under its own fingerprint. Importing it twice changes nothing." },
-      { name: "App", tech: "PostgreSQL, Prisma, Zod", text: "One session, several sources. The same run from Garmin and Strava is recognised by the watch’s own file ID and counted once." },
-      { name: "Analytics", tech: "SQL views", text: "One row per day and per athlete, holding only what was known that morning. This is the table my models learn from." },
-      { name: "Engine", tech: "Pure TypeScript, versioned rules", text: "Load, then plan, then the daily call. Every answer is saved with its inputs and the version of the rules, so I can replay it." },
-      { name: "Screens", tech: "Next.js, React, Recharts", text: "A web app you can install on a phone, with its own mobile layout, in English and French." },
+      { name: "Sources", tech: ["Garmin", "Apple Watch", "Strava archive", "Check-in"], text: "Sessions, sleep, heart rate variability and steps come from the watch. Pain, mood, workload and cycle come from a short morning check-in, because no watch can see them." },
+      { name: "Raw", tech: ["SHA-256", "File registry"], text: "Every file is kept as it arrived, under its own fingerprint. Importing it twice changes nothing." },
+      { name: "App", tech: ["PostgreSQL", "Prisma", "Zod"], text: "One session, several sources. The same run from Garmin and Strava is recognised by the watch’s own file ID and counted once." },
+      { name: "Analytics", tech: ["SQL views"], text: "One row per day and per athlete, holding only what was known that morning. This is the table my models learn from." },
+      { name: "Engine", tech: ["TypeScript"], text: "Load, then plan, then the daily call. Every answer is saved with its inputs and the version of the rules, so I can replay it." },
+      { name: "Screens", tech: ["Next.js", "React", "Recharts"], text: "A web app you can install on a phone, with its own mobile layout, in English and French." },
     ],
-  },
-  choices: {
-    title: "What I chose, and what I turned down",
-    sub: "I had one rule from day one: the project must cost nothing to run. It made most of these choices more interesting.",
-    rows: [
-      { need: "Decisions", choice: "Rules you can read", instead: "A language model writing the plan", why: "A model can write “45 min at 75%” without any calculation behind it. With rules, the same morning always gives the same answer, and I can test it." },
-      { need: "Database", choice: "PostgreSQL on Neon", instead: "Supabase", why: "Supabase’s free plan pauses a project after a week without activity. Neon wakes up by itself, and its branches let me try a migration on a copy first." },
-      { need: "Analytics", choice: "Three layers in one Postgres", instead: "A separate warehouse", why: "BigQuery or Snowflake would be a second system to feed, secure and pay for, for a few thousand rows." },
-      { need: "Mobile", choice: "An installable web app", instead: "A native iOS app", why: "One codebase and no yearly developer fee. No health data is cached on the phone." },
-      { need: "Apple Watch", choice: "A free iPhone Shortcut", instead: "A paid export app", why: "Apple has no web API for health data, so the iPhone has to send it. The Shortcuts app does it for free." },
-      { need: "Hosting", choice: "Vercel and Neon, in Sydney", instead: "The default US region", why: "The app sits next to its database, and both sit next to me." },
-    ] as Choice[],
-  },
-  problems: {
-    title: "Four problems that shaped the code",
-    items: [
-      { title: "The same run, twice", problem: "My watch also sends its sessions to Strava. Import both and every kilometre counts double.", answer: "Two recordings merge by themselves only when the watch’s file ID matches exactly. Anything less certain waits for a human." },
-      { title: "6 am in Sydney is yesterday", problem: "In UTC, an early run in Sydney belongs to the day before. Every daily total would be wrong.", answer: "Each session stores its instant in UTC and its local date, side by side." },
-      { title: "A model that sees the future", problem: "Some values, like Garmin’s resting heart rate, are only final in the evening. Used as a morning signal, they make a model look better than it is.", answer: "Morning and evening values live in separate columns. A test changes tomorrow’s data and checks that this morning does not move." },
-      { title: "A deploy ahead of its database", problem: "If the new code goes live before the migration, the app breaks.", answer: "The fix is built, but not in production yet. Migrations run only after the tests pass, and the build waits for them. If they fail, the old version stays online." },
-    ] as Problem[],
   },
   prediction: {
     title: "I test my model against my own races",
     text: [
-      "RVN also predicts running races. It measures your critical speed, learns how you climb, then runs the course piece by piece.",
-      "Each race is predicted with only what was known the day before. My watch assumes a flat course, which explains most of its error. Once I correct it for climbing, it does just as well as my model.",
-      "It is nine races and one runner. That is a start, not proof, and the website says so.",
+      "RVN also predicts running races, with only what was known the day before. My watch assumes a flat course. Once I correct it for climbing, it does just as well as my model.",
+      "It is nine races and one runner: a start, not proof.",
     ],
     chart: "Average error on the same nine races",
     bars: [
@@ -123,22 +102,11 @@ export const rvn = {
     ],
     link: { label: "How the model works", href: "https://rvn-website.vercel.app/race" },
   },
-  integrations: {
-    title: "What it connects to",
-    items: [
-      { name: "Garmin Connect", text: "Personal API, with the key encrypted in AES-256-GCM", status: "live" },
-      { name: "Apple Health", text: "Sleep, heart rate variability and steps, sent by an iPhone Shortcut", status: "live" },
-      { name: "Strava archive", text: "Past years, read from FIT and GPX files", status: "live" },
-      { name: "GitHub Actions", text: "Types, tests, build, security audit and migrations on every push", status: "live" },
-      { name: "Claude, through MCP", text: "Ask questions about your training. Read-only, and it quotes the engine’s numbers", status: "built" },
-      { name: "Photo of the fridge", text: "An image model names the food, RVN’s own rules pick the meals", status: "built" },
-    ] as Integration[],
-  },
   takeaway: {
     lead: "The hard part was deciding what the app is allowed to say.",
     text: [
       "A review of 78 studies found that the phase of the menstrual cycle has a trivial effect on performance, on average. So RVN gives no training rule by phase. It shows each woman her own numbers, with their uncertainty.",
-      "I tested a heat factor too. It made predictions worse, so it stayed out. Next comes a pilot with more women, and an agreement with Garmin before any public launch, because its personal API is meant for your own data.",
+      "Next comes a pilot with more women, and an agreement with Garmin before any public launch.",
     ],
   },
 };
@@ -147,7 +115,7 @@ export const rvn = {
 //  HANDOVER
 // =============================================================
 export const handover = {
-  meta: "Handover, my app to learn DJing without decks: one score that drives the sound and the picture, in-browser audio, technical choices and limits.",
+  meta: "Handover, my app to learn DJing without decks: watch and hear a real lesson, then see the training, gig and production screens.",
   eyebrow: "My own app · Web audio · December 2026",
   title: "Learn to DJ, even without decks.",
   sub: "See the move, hear it, then make it yourself on a deck drawn on screen. The website is online with a lesson you can play. The full app is not open yet.",
@@ -163,77 +131,30 @@ export const handover = {
   ],
   brief: {
     lead: "I wanted to learn to mix. I had no decks, and videos kept losing me.",
-    text: [
-      "A video shows a transition once, on the teacher’s gear and with the teacher’s tracks. You have to guess when to act, then find the same button on your own setup.",
-      "Handover plays the same transition in a loop and lights up the right control on the right beat. Then you do it yourself, and it shows which moves came early or late.",
+    text: ["Handover plays the same transition in a loop and lights up the right control on the right beat. Then you do it yourself."],
+  },
+  // Filmé dans l'appli le 25 décembre 2026, avec le son de l'appli. Morceaux fabriqués par Handover.
+  lesson: {
+    title: "This is a lesson",
+    sub: "The bass moves from one track to the other. The app tells you what to do, and when.",
+    button: "Play with sound",
+    video: "/assets/projects/handover-lesson.mp4",
+    poster: "/assets/projects/handover-lesson.webp",
+    alt: "Recording of a Handover lesson: two waveforms scroll, the next move is announced and the deck’s volume and bass controls move by themselves",
+  },
+  screens: {
+    title: "And the rest of the app",
+    items: [
+      { name: "Training", text: "Pick a move and repeat it until it sticks.", image: "/assets/projects/handover-training.webp", alt: "Training page: illustrated cards for cuts, fades, the bass swap, EQs, filters, echo, loops and drops" },
+      { name: "My gigs", text: "Put your tracks in order. The app suggests how to go from one to the next.", image: "/assets/projects/handover-gig.webp", alt: "A 15-minute example set, with a suggested transition between each track and an energy curve" },
+      { name: "Production", text: "Build your own track in the browser, then mix it.", image: "/assets/projects/handover-prod.webp", alt: "Track editor: a 16-step grid with kick, clap, hats, bass, chords and melody" },
     ],
-    image: "/assets/projects/handover-art.webp",
-    imageAlt: "Handover’s illustration for the bass swap: a mixer seen from an angle in sunset colours",
-  },
-  score: {
-    title: "One score plays everything",
-    sub: "A transition is a short list of moves, written in beats. The sound, the waveforms and the decks all read that same list. Press play, or drag the line.",
-    note: "The bass swap, as it is written in the app: five moves over 32 beats. Silent here, with sound on the Handover website.",
-  },
-  where: {
-    title: "Your music never leaves your device",
-    sub: "Your tracks are decoded, analysed and played in the browser. The server only keeps what fits in a few lines of text.",
-    browser: {
-      name: "In your browser",
-      items: [
-        ["Audio engine", "Web Audio, planned ahead on the audio clock"],
-        ["Tempo and beats", "Worked out in a Web Worker, so the page never freezes"],
-        ["Your tracks", "Kept in IndexedDB, on your device"],
-        ["Your controller", "Read over USB with Web MIDI"],
-      ],
-    },
-    server: {
-      name: "On the server",
-      items: [
-        ["Your account", "Better Auth, email and password"],
-        ["Your progress", "Lessons done, favourite setup"],
-        ["Your gigs", "Titles, tempos and notes. Never audio"],
-      ],
-    },
-    why: "It keeps hosting cheap, and it means I never store music I have no rights to.",
-  },
-  choices: {
-    title: "What I chose, and what I turned down",
-    sub: "Audio on the web comes with licences, contracts and browser gaps. Most of these choices start there.",
-    rows: [
-      { need: "Sound", choice: "The browser’s own Web Audio", instead: "An audio library", why: "No licence, no cost, and full control over the exact moment each sound starts." },
-      { need: "Tempo detection", choice: "A custom algorithm", instead: "The well-known tools", why: "Their licences would have restricted what I could do with the app." },
-      { need: "Slowing down", choice: "Time-stretching that restarts on each beat", instead: "Simply playing it slower", why: "At half speed the pitch stays the same and the kick stays sharp, so you can still hear what to copy." },
-      { need: "A new DJ setup", choice: "A new data file", instead: "A new screen", why: "The engine does not know which deck it is on. That is how the same lesson plays on three setups." },
-      { need: "Spotify", choice: "Read playlists only", instead: "Mixing from Spotify", why: "Its terms forbid mixing and analysing its tracks. So the app reads the titles and never asks for the sound." },
-      { need: "Local database", choice: "PGlite, a Postgres in one folder", instead: "Docker", why: "Nothing to install, and the same schema will run on a hosted Postgres when the app opens." },
-    ] as Choice[],
-  },
-  problems: {
-    title: "Where the browser pushed back",
-    items: [
-      { title: "Sound and picture drift apart", problem: "Animations skip frames when a page is busy. A beat cannot.", answer: "The audio clock is the only clock. The sound is scheduled ahead, and the animation reads that clock without ever driving it." },
-      { title: "Chrome cannot open AIFF", problem: "Many DJs keep their music in that format.", answer: "Handover has its own small reader, which turns the file into sound straight from its bytes." },
-      { title: "Two tracks fill a phone’s memory", problem: "Two full tracks take about 300 MB once decoded, far too much for an iPhone.", answer: "Files are decoded one after the other, and anything longer than 20 minutes is refused before it can crash the page." },
-      { title: "Safari has no MIDI", problem: "A real controller cannot talk to the page there.", answer: "The on-screen deck does the same job everywhere, and the app says plainly that a controller needs Chrome." },
-    ] as Problem[],
-  },
-  integrations: {
-    title: "What it connects to",
-    items: [
-      { name: "rekordbox", text: "Titles, tempos and cue points, from an XML export", status: "built" },
-      { name: "Audius", text: "Free tracks from artists, playable on the decks without an account", status: "built" },
-      { name: "USB controllers", text: "Web MIDI. Tested with a simulated device, not yet with a real one", status: "built" },
-      { name: "Playlists", text: "Files from Apple Music, Shazam, Traktor and VirtualDJ", status: "built" },
-      { name: "Vercel", text: "Hosts the website, in English, French and Spanish", status: "live" },
-      { name: "Hosted Postgres", text: "Accounts and progress, for the day the app opens", status: "next" },
-    ] as Integration[],
   },
   takeaway: {
     lead: "I am the beginner this app is for. That turned out to be useful.",
     text: [
-      "Every time I got lost, I changed the lesson: one idea at a time, the deck always whole on screen, a single play button. More than 1,700 automated tests check the timing, the lessons and the translations.",
-      "They cannot check taste. No DJ has validated the transitions yet, and that comes before I open the app. After that: a real controller, and people who have never touched a deck.",
+      "Every time I got lost, I changed the lesson. I designed it and built it with Next.js, TypeScript and the browser’s own Web Audio. Your music never leaves your device.",
+      "Next, a DJ has to validate the transitions before I open the app.",
     ],
   },
 };
