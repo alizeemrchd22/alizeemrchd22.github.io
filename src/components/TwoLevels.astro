@@ -1,0 +1,282 @@
+---
+import Pin from "./TwoLevelsPin.astro";
+// Section claire sous les six phases. Un seul dessin raconte les deux niveaux :
+// en haut le plan de projet (ligne droite, dates), en bas le travail avec les
+// développeurs (la ligne fait des boucles : une grande pour le sprint planning,
+// une petite par stand-up, une grande pour la review), puis la ligne se déroule
+// et les gens montent dessus : quelques testeurs, une équipe, tout le monde.
+// Les textes existent aussi dans src/i18n/home.ts (4 langues) : modifier les deux.
+const support = [
+  { key: "training", name: "Training", text: "Sessions built around the work people do every day." },
+  { key: "comms", name: "Communication", text: "Who is concerned, what changes for them, and when." },
+  { key: "docs", name: "User documentation", text: "Guides people can go back to once the session is over." },
+];
+
+type Loop = { x: number; r: number; shift: number };
+
+/** Une ligne horizontale qui fait des boucles, coupée au sommet de chacune : le
+    retour, dessiné après, passe par-dessus l'aller. `at` = distance déjà parcourue,
+    pour que le trait lumineux passe d'un tronçon à l'autre sans saut. */
+type Point = [number, number];
+function track(from: number, to: number, base: number, loops: Loop[]) {
+  const steps = 160, half = steps / 2;
+  const points: Point[] = [[from, base]];
+  const cuts: number[] = [];
+  for (const { x, r, shift } of loops) {
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps, a = t * Math.PI * 2;
+      if (i === half) cuts.push(points.length);
+      points.push([x + r * Math.sin(a) + shift * (t - 0.5), base - r + r * Math.cos(a)]);
+    }
+  }
+  points.push([to, base]);
+
+  const run = [0];
+  points.forEach(([x, y], i) => i && run.push(run[i - 1] + Math.hypot(x - points[i - 1][0], y - points[i - 1][1])));
+  const path = (list: Point[]) => "M" + list.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join("L");
+  return [0, ...cuts].map((cut, i, all) => {
+    const start = Math.max(cut - 2, 0), end = (all[i + 1] ?? points.length - 1) + 2;
+    // Le fondu autour du retour commence après le sommet, pour ne pas y laisser de marque
+    return { d: path(points.slice(start, end)), fade: cut ? path([...points.slice(cut + half / 2, cut + half + 1), [points[cut + half][0] + loops[i - 1].r * 0.4, base]]) : null, at: Math.round(run[start]) };
+  });
+}
+
+/** Rangées de personnes, la plus lointaine d'abord. */
+function crowd(cx: number, base: number, rows: number[], gap: number, rise: number) {
+  return rows.flatMap((n, row) =>
+    Array.from({ length: n }, (_, i) => ({
+      x: cx + (i - (n - 1) / 2) * gap,
+      y: base - (rows.length - 1 - row) * rise,
+      feet: (rows.length - 1 - row) * rise,
+      far: rows.length - 1 - row,
+    })),
+  );
+}
+
+const small = (from: number, n: number, step: number, r: number) =>
+  Array.from({ length: n }, (_, i) => ({ x: from + i * step, r, shift: step }));
+
+// Grand écran : tout sur une ligne
+const wide = {
+  base: 330,
+  parts: track(9, 1219, 330, [
+    { x: 215, r: 84, shift: 56 },
+    ...small(352, 5, 46, 24),
+    { x: 652, r: 84, shift: 56 },
+  ]),
+  people: [
+    ...crowd(872, 322, [3], 30, 14),
+    ...crowd(992, 322, [2, 3], 30, 16),
+    ...crowd(1150, 322, [2, 3, 4, 5], 30, 18),
+  ],
+  dates: [
+    { x: 215, name: "Development" },
+    { x: 762, name: "Testing" },
+    { x: 872, name: "UAT" },
+    { x: 992, name: "Pilot" },
+    { x: 1150, name: "Go Live" },
+  ],
+};
+
+// Téléphone : le même dessin en deux morceaux
+const phoneLoops = {
+  base: 214,
+  parts: track(6, 336, 214, [
+    { x: 76, r: 47, shift: 34 },
+    ...small(153, 3, 25, 13),
+    { x: 270, r: 47, shift: 34 },
+  ]),
+};
+const phonePeople = {
+  base: 200,
+  parts: track(6, 330, 200, []),
+  people: [
+    ...crowd(44, 195, [3], 24, 13),
+    ...crowd(140, 195, [2, 3], 24, 13),
+    ...crowd(266, 195, [2, 3, 4, 5], 24, 14),
+  ],
+  dates: [
+    { x: 44, name: "UAT" },
+    { x: 140, name: "Pilot" },
+    { x: 266, name: "Go Live" },
+  ],
+};
+---
+
+<section class="lv" id="two-levels">
+  <div class="container">
+    <h2 class="section-title lv__title" data-i18n="delivery.loopTitle">Two levels, at the same time</h2>
+
+    <svg class="lv__draw lv__draw--wide" viewBox="0 0 1236 385" aria-hidden="true">
+      <defs>
+        <linearGradient id="lv-ink" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1228" y2="0">
+          <stop offset=".6" stop-color="#191919" /><stop offset=".78" stop-color="#8f9029" /><stop offset=".9" stop-color="#fcff40" />
+        </linearGradient>
+        <radialGradient id="lv-halo"><stop offset="0" stop-color="#fcff40" stop-opacity=".75" /><stop offset=".45" stop-color="#fcff40" stop-opacity=".28" /><stop offset="1" stop-color="#fcff40" stop-opacity="0" /></radialGradient>
+        <filter id="lv-soft" filterUnits="userSpaceOnUse" x="0" y="100" width="1236" height="285"><feGaussianBlur stdDeviation="4" /></filter>
+      </defs>
+      <ellipse cx="1120" cy="250" rx="300" ry="220" fill="url(#lv-halo)" />
+      <text class="lv__level" x="0" y="66" data-i18n="delivery.levelPlan">Project plan</text>
+      <path class="lv__plan" d="M0 84H1228" />
+      {wide.dates.map((d) => (
+        <g>
+          <path class="lv__drop" d={`M${d.x} 108V${d.name === "Development" ? 146 : d.name === "Testing" ? 318 : d.name === "Go Live" ? 212 : 262}`} />
+          <Pin x={d.x} y={84} name={d.name} />
+        </g>
+      ))}
+
+      {wide.parts.map((p) => (
+        <>
+          {p.fade && <path class="lv__fade" d={p.fade} filter="url(#lv-soft)" />}
+          <path class="lv__line" d={p.d} stroke="url(#lv-ink)" />
+          <path class="lv__run" d={p.d} style={`--at:${p.at}px`} />
+        </>
+      ))}
+
+      <text class="lv__label" x="8" y="368">Backlog</text>
+      <text class="lv__label" x="215" y="242" text-anchor="middle">Sprint</text>
+      <text class="lv__label" x="215" y="264" text-anchor="middle">planning</text>
+      <text class="lv__label" x="444" y="368" text-anchor="middle">Stand-ups</text>
+      <text class="lv__label" x="652" y="253" text-anchor="middle">Review</text>
+
+      {wide.people.map((p) => (
+        <g class={`lv__person lv__person--${p.far}`} transform={`translate(${p.x} ${p.y})`}>
+          <path d={`M-12 ${p.feet}V-15a12 12 0 0 1 24 0V${p.feet}Z`} /><circle cy="-35" r="8.5" />
+        </g>
+      ))}
+    </svg>
+
+    <div class="lv__texts">
+      <p class="lv__text" data-i18n="delivery.loopText">Day to day I run the board with the developers: backlog, sprints, stand-ups. Above it sits the project plan, with the dates the business is waiting on. One tells the team what to do this week. The other tells everyone else when to expect it.</p>
+
+      <svg class="lv__draw lv__draw--phone lv__draw--loops" viewBox="0 0 342 246" aria-hidden="true">
+        <defs>
+          <linearGradient id="lv-dark" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="342" y2="0"><stop stop-color="#191919" /><stop offset="1" stop-color="#191919" /></linearGradient>
+          <filter id="lv-soft-s" filterUnits="userSpaceOnUse" x="0" y="80" width="342" height="166"><feGaussianBlur stdDeviation="2.5" /></filter>
+        </defs>
+        <text class="lv__level" x="0" y="20" data-i18n="delivery.levelPlan">Project plan</text>
+        <path class="lv__plan" d="M0 50H342" />
+        {[{ x: 76, n: "Development" }, { x: 270, n: "Testing" }].map((d) => (
+          <g>
+            <path class="lv__drop" d={`M${d.x} 68V108`} />
+            <Pin x={d.x} y={50} name={d.n} small />
+          </g>
+        ))}
+        {phoneLoops.parts.map((p) => (
+        <>
+          {p.fade && <path class="lv__fade" d={p.fade} filter="url(#lv-soft-s)" />}
+          <path class="lv__line" d={p.d} stroke="url(#lv-dark)" />
+          <path class="lv__run" d={p.d} style={`--at:${p.at}px`} />
+        </>
+      ))}
+        <text class="lv__label" x="2" y="242">Backlog</text>
+        <text class="lv__label" x="76" y="164" text-anchor="middle">Sprint</text>
+        <text class="lv__label" x="76" y="180" text-anchor="middle">planning</text>
+        <text class="lv__label" x="178" y="242" text-anchor="middle">Stand-ups</text>
+        <text class="lv__label" x="270" y="172" text-anchor="middle">Review</text>
+      </svg>
+
+      <div class="lv__board">
+        <svg class="lv__draw lv__draw--phone" viewBox="0 0 342 210" aria-hidden="true">
+          <defs>
+            <linearGradient id="lv-ink-s" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="336" y2="0"><stop stop-color="#191919" /><stop offset=".4" stop-color="#8f9029" /><stop offset=".75" stop-color="#fcff40" /></linearGradient>
+            <radialGradient id="lv-halo-s"><stop offset="0" stop-color="#fcff40" stop-opacity=".75" /><stop offset=".45" stop-color="#fcff40" stop-opacity=".28" /><stop offset="1" stop-color="#fcff40" stop-opacity="0" /></radialGradient>
+          </defs>
+          <ellipse cx="250" cy="140" rx="180" ry="130" fill="url(#lv-halo-s)" />
+          <path class="lv__plan" d="M0 30H336" />
+          {phonePeople.dates.map((d) => (
+            <g>
+              <path class="lv__drop" d={`M${d.x} 48V${d.name === "Go Live" ? 106 : d.name === "Pilot" ? 132 : 145}`} />
+              <Pin x={d.x} y={30} name={d.name} small />
+            </g>
+          ))}
+          {phonePeople.parts.map((p) => (
+        <>
+          {p.fade && <path class="lv__fade" d={p.fade} filter="url(#lv-soft-s)" />}
+          <path class="lv__line" d={p.d} stroke="url(#lv-ink-s)" />
+          <path class="lv__run" d={p.d} style={`--at:${p.at}px`} />
+        </>
+      ))}
+          {phonePeople.people.map((p) => (
+            <g class={`lv__person lv__person--${p.far}`} transform={`translate(${p.x} ${p.y}) scale(.82)`}>
+              <path d={`M-12 ${p.feet / 0.82}V-15a12 12 0 0 1 24 0V${p.feet / 0.82}Z`} /><circle cy="-35" r="8.5" />
+            </g>
+          ))}
+        </svg>
+
+        <h3 class="lv__subtitle" data-i18n="delivery.supportTitle">Bringing people on board</h3>
+        <dl class="lv__list">
+          {support.map((x) => (
+            <div>
+              <dt data-i18n={`delivery.${x.key}.name`}>{x.name}</dt>
+              <dd data-i18n={`delivery.${x.key}.text`}>{x.text}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .lv {
+    position: relative; overflow: hidden;
+    background: var(--cream); color: var(--ink);
+    border-top-left-radius: var(--section-radius);
+    border-bottom-right-radius: var(--section-radius);
+    padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  }
+  .lv__title { max-width: 14em; text-wrap: balance; }
+
+  /* ---------- Dessin ---------- */
+  .lv__draw { display: block; width: 100%; height: auto; overflow: visible; font-family: var(--font); }
+  .lv__draw--wide { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .lv__draw--phone { display: none; }
+  .lv__draw path { fill: none; }
+  .lv__draw text { fill: var(--ink); font-size: 17px; }
+  .lv__draw .lv__label, .lv__draw .lv__level { font-weight: 300; }
+  .lv__plan { stroke: rgba(25,25,25,.22); stroke-width: 1.5; }
+  .lv__drop { stroke: rgba(25,25,25,.4); stroke-width: 2.5; stroke-dasharray: .1 7; stroke-linecap: round; }
+
+  /* Aplats et dégradés, jamais de contour : comme les illustrations du reste du site */
+  .lv__draw { --w: 18px; }
+  .lv__line { stroke-width: var(--w); stroke-linejoin: round; stroke-linecap: round; }
+  .lv__fade { stroke: var(--cream); stroke-width: calc(var(--w) + 10px); }
+  .lv__person { fill: #191919; }
+  .lv__draw .lv__person path { fill: inherit; }
+  .lv__person--1 { fill: #63615c; }
+  .lv__person--2 { fill: #9a978f; }
+  .lv__person--3 { fill: #c9c6bc; }
+
+  /* Un trait de lumière parcourt la ligne et se fond dans le jaune du go-live */
+  .lv__run {
+    stroke: var(--primary); stroke-width: calc(var(--w) * .28); stroke-linecap: round;
+    stroke-dasharray: 80 3420; stroke-dashoffset: var(--at); animation: lvrun 12s linear infinite;
+  }
+  @keyframes lvrun { to { stroke-dashoffset: calc(var(--at) - 3500px); } }
+
+  /* ---------- Textes ---------- */
+  .lv__texts {
+    display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2.5rem, 7vw, 7rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .lv__text { font-size: 18px; line-height: 1.6; color: #4a4946; }
+  .lv__subtitle { font-weight: 400; font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -.02em; }
+  .lv__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 22px 0 0; }
+  .lv__list dt { font-size: 17px; font-weight: 500; line-height: 1.4; }
+  .lv__list dd { margin: 6px 0 0; font-size: 16px; line-height: 1.55; color: #4a4946; }
+
+  @media (max-width: 1024px) {
+    .lv__draw--wide { display: none; }
+    .lv__draw--phone { display: block; max-width: 560px; }
+    .lv__draw--phone text { font-size: 13.5px; }
+    .lv__draw--phone { --w: 11px; }
+    .lv__texts { grid-template-columns: minmax(0, 1fr); gap: 36px; margin-top: 20px; }
+    .lv__draw--loops { order: -1; margin-top: 16px; }
+    .lv__subtitle { margin-top: 32px; }
+  }
+  @media (max-width: 640px) {
+    .lv__list { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lv__run { animation: none; stroke-dashoffset: calc(var(--at) - 260px); } }
+</style>

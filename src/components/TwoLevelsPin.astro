@@ -1,0 +1,17 @@
+---
+// Étiquette d'une date du plan : pastille sombre à point jaune, comme sur la carte
+// « Places That Shaped Me ». Les noms de phase ne sont pas traduits, donc la
+// largeur se calcule ici.
+interface Props { x: number; y: number; name: string; small?: boolean }
+const { x, y, name, small = false } = Astro.props;
+const k = small ? 0.8 : 1;
+const text: Record<string, number> = { Development: 100, Testing: 53, UAT: 29, Pilot: 34, "Go Live": 56 };
+const w = (text[name] ?? name.length * 9) + 50;
+---
+
+<g transform={`translate(${x} ${y}) scale(${k})`}>
+  <rect x={-w / 2} y="-19" width={w} height="38" rx="19" fill="#191919" />
+  <circle cx={-w / 2 + 19} r="8" fill="#fcff40" opacity=".25" />
+  <circle cx={-w / 2 + 19} r="4.5" fill="#fcff40" />
+  <text x={-w / 2 + 33} y="5.5" style="fill:#fafafa;font-size:16px">{name}</text>
+</g>
