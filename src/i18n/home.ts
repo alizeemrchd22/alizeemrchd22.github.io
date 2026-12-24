@@ -66,7 +66,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "delivery.docs.text": "Guides people can go back to once the session is over.",
     "projects.title": "Machine Learning / Data Science Projects",
     "projects.pitch.phishing": "A classifier that flags malicious URLs on the PhiUSIIL dataset, and a lesson in spotting data leakage.",
-    "projects.pitch.socialMedia": "Predicting negative mental-health impact from usage patterns, then segmenting who is most at risk.",
+    "projects.pitch.socialMedia": "Which habits go with poorer self-reported mental health? Four models compared on 23,678 synthetic user records.",
     "projects.pitch.marketing": "Ranking prospects in a telecom campaign so the calls go to the people most likely to subscribe.",
 
     "backpack.title": "What's in my backpack ?",
@@ -168,7 +168,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "delivery.docs.text": "Des guides à retrouver une fois la session terminée.",
     "projects.title": "Projets Machine Learning / Data Science",
     "projects.pitch.phishing": "Détecter automatiquement les URL malveillantes, en déjouant les variables piégées qui gonflent artificiellement les performances du modèle.",
-    "projects.pitch.socialMedia": "Mesurer l'effet des réseaux sociaux sur la santé mentale, et identifier les facteurs de risque les plus déterminants.",
+    "projects.pitch.socialMedia": "Quelles habitudes vont de pair avec une moins bonne santé mentale déclarée ? Quatre modèles comparés sur 23 678 profils synthétiques.",
     "projects.pitch.marketing": "Repérer, dans une campagne télécom, les clients à contacter en priorité : ceux qui ont le plus de chances de souscrire.",
 
     "backpack.title": "Mes compétences couteau suisse",
@@ -271,7 +271,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "delivery.docs.text": "Guías que se pueden consultar cuando termina la sesión.",
     "projects.title": "Proyectos de Machine Learning / Data Science",
     "projects.pitch.phishing": "Un clasificador que detecta URLs maliciosas en el dataset PhiUSIIL, y una lección sobre fugas de datos.",
-    "projects.pitch.socialMedia": "Predecir el impacto negativo en la salud mental a partir de los patrones de uso, y luego identificar quién está más en riesgo.",
+    "projects.pitch.socialMedia": "¿Qué hábitos acompañan a una peor salud mental declarada? Cuatro modelos comparados con 23.678 perfiles sintéticos.",
     "projects.pitch.marketing": "Detectar, en una campaña de telecomunicaciones, a qué clientes llamar primero: los que tienen más probabilidades de contratar.",
 
     "backpack.title": "¿Qué llevo en mi mochila?",
@@ -373,7 +373,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "delivery.docs.text": "培训结束后，随时可以翻看的指南。",
     "projects.title": "机器学习 / 数据科学项目",
     "projects.pitch.phishing": "一个在 PhiUSIIL 数据集上识别恶意网址的分类器，也是一堂关于数据泄漏的课。",
-    "projects.pitch.socialMedia": "根据使用习惯预测对心理健康的负面影响，并识别出风险最高的人群。",
+    "projects.pitch.socialMedia": "哪些使用习惯与较差的自评心理健康相关？在 23,678 条合成用户数据上比较四种模型。",
     "projects.pitch.marketing": "在电信营销活动中找出最值得优先致电的客户，也就是最有可能签约的那批人。",
 
     "backpack.title": "我的工具箱里有什么？",

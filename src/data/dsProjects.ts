@@ -43,20 +43,21 @@ export const dsProjects: DsProject[] = [
     title: "Phishing URL Detection",
     short: "Phishing URL",
     pitch: "A classifier that flags malicious URLs on the PhiUSIIL dataset, and a lesson in spotting data leakage.",
-    period: "2025",
+    period: "2026",
     type: "Machine Learning · Cybersecurity",
     context:
       "Phishing detection looks easy until you inspect the features. On this dataset, some columns quietly encode the answer, so a naive model reaches near-perfect scores that would collapse in production.",
     approach:
-      "I audited every feature, removed the leaking ones (URL similarity index, HTML-derived fields only computable after the page is fetched), rebuilt a clean pipeline, then compared linear, tree-based and boosted models with stratified cross-validation.",
+      "In a team of four, we tested every feature on its own, removed the one that gave the answer away (URLSimilarityIndex, AUC 0.996), then compared three feature sets, from everything available down to a strict URL-only version without the HTTPS and domain-reputation shortcuts. Each model was tested on web domains it had never seen.",
     impact:
-      "The honest model scores a few points lower on paper but actually generalises, and the write-up documents exactly which features to distrust and why.",
+      "With every feature, all models look perfect, and that is the warning sign. On the strict version, XGBoost still reaches an F1 of 0.994 while logistic regression drops from 0.996 to 0.924. The report explains which features to distrust, and why the result still needs testing on another dataset.",
     stack: ["Python", "scikit-learn", "XGBoost", "Pandas", "Matplotlib", "Jupyter"],
-    // ⚠️ MÉTRIQUES À VÉRIFIER — remplace par tes vrais scores
+    // Vrais scores : F1 phishing sur le jeu de test, configuration « URL strict »,
+    // découpage par domaine (notebook, section 9 ; rapport, section 4.2).
     models: [
-      { name: "Logistic Regression", metric: "F1", value: "0.89" },
-      { name: "Random Forest", metric: "F1", value: "0.93" },
-      { name: "XGBoost", metric: "ROC-AUC", value: "0.96" },
+      { name: "Logistic Regression", metric: "F1", value: "0.924" },
+      { name: "Random Forest", metric: "F1", value: "0.986" },
+      { name: "XGBoost", metric: "F1", value: "0.994" },
     ],
     keywords: ["Classification", "Data leakage", "Feature engineering", "Cross-validation", "Cybersecurity"],
     codeUrl: "/projects/phishing-code.html",
@@ -69,23 +70,25 @@ export const dsProjects: DsProject[] = [
     index: "02",
     title: "Social Media & Mental Health",
     short: "Social Media",
-    pitch: "Predicting negative mental-health impact from usage patterns, then segmenting who is most at risk.",
-    period: "2025",
+    pitch: "Which habits go with poorer self-reported mental health? Four models compared on 23,678 synthetic user records.",
+    period: "2026",
     type: "Machine Learning · Classification",
     context:
-      "Aggregate statistics on screen time hide the fact that the same hour affects a teenager and an adult very differently. The interesting question is not how much, but for whom.",
+      "Screen time is easy to blame, but is it the time, the platform or the reason people log on that matters? The dataset is synthetic, so the findings show a direction, not a medical fact.",
     approach:
-      "After cleaning and encoding the survey data, I trained classifiers to predict self-reported negative impact, then layered a segmentation by age group, creator vs. consumer behaviour and region to read the drivers per profile.",
+      "In a team of five, we removed 1,322 implausible records, then compared logistic regression, a decision tree, a random forest and KNN on three feature sets: 12 models in total, scored with repeated stratified cross-validation. F1 came first, because about 69% of users report no negative impact.",
     impact:
-      "The segmentation surfaced patterns the global model averaged away, and became the core of the recommendations in the report.",
-    stack: ["Python", "Pandas", "scikit-learn", "Seaborn", "Streamlit"],
-    // ⚠️ MÉTRIQUES À VÉRIFIER — remplace par tes vrais scores
+      "Daily screen time was the strongest signal, followed by sleep and addiction level. Platform and purpose added very little. The best F1 is about 0.60, so the model is modest, and we chose the decision tree because its rules can be explained to anyone.",
+    stack: ["Python", "Pandas", "scikit-learn", "statsmodels", "Seaborn"],
+    // Vrais scores : F1 en validation croisée, meilleure configuration de chaque
+    // modèle (rapport, tableau 1).
     models: [
-      { name: "Random Forest", metric: "Accuracy", value: "0.87" },
-      { name: "Gradient Boosting", metric: "F1", value: "0.85" },
-      { name: "K-Means (segmentation)", metric: "Silhouette", value: "0.52" },
+      { name: "Random Forest", metric: "F1", value: "0.602" },
+      { name: "Decision Tree (selected)", metric: "F1", value: "0.602" },
+      { name: "Logistic Regression", metric: "F1", value: "0.589" },
+      { name: "KNN", metric: "F1", value: "0.481" },
     ],
-    keywords: ["Classification", "Segmentation", "Survey data", "Feature importance", "Storytelling"],
+    keywords: ["Classification", "Imbalanced data", "Cross-validation", "Feature importance", "Interpretability"],
     codeUrl: "/projects/social-media-code.html",
     pdfUrl: "/projects/social-media-report.pdf",
   },
