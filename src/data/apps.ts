@@ -105,7 +105,7 @@ export const rvn = {
       { title: "The same run, twice", problem: "My watch also sends its sessions to Strava. Import both and every kilometre counts double.", answer: "Two recordings merge by themselves only when the watch’s file ID matches exactly. Anything less certain waits for a human." },
       { title: "6 am in Sydney is yesterday", problem: "In UTC, an early run in Sydney belongs to the day before. Every daily total would be wrong.", answer: "Each session stores its instant in UTC and its local date, side by side." },
       { title: "A model that sees the future", problem: "Some values, like Garmin’s resting heart rate, are only final in the evening. Used as a morning signal, they make a model look better than it is.", answer: "Morning and evening values live in separate columns. A test changes tomorrow’s data and checks that this morning does not move." },
-      { title: "A deploy ahead of its database", problem: "If the new code goes live before the migration, the app breaks.", answer: "Migrations run after the tests pass, and the production build waits for them. If they fail, the old version stays online." },
+      { title: "A deploy ahead of its database", problem: "If the new code goes live before the migration, the app breaks.", answer: "The fix is built, but not in production yet. Migrations run only after the tests pass, and the build waits for them. If they fail, the old version stays online." },
     ] as Problem[],
   },
   prediction: {

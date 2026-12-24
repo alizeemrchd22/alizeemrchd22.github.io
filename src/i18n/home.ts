@@ -119,7 +119,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "digcta.title": "Let’s meet and have a talk!",
     "digcta.sub": "I’m always up for a call or a good iced coffee.",
 
-    "footer.copyright": "© 2025 ALIZEE MARCHAND. All rights reserved.",
+    "footer.copyright": "© 2026 ALIZEE MARCHAND. All rights reserved.",
   },
 
   fr: {
@@ -229,7 +229,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "digcta.title": "Let’s meet and have a talk!",
     "digcta.sub": "Je suis toujours partante pour un appel ou un bon café glacé.",
 
-    "footer.copyright": "© 2025 ALIZEE MARCHAND. Tous droits réservés.",
+    "footer.copyright": "© 2026 ALIZEE MARCHAND. Tous droits réservés.",
   },
 
   es: {
@@ -338,7 +338,7 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "digcta.title": "Let’s meet and have a talk!",
     "digcta.sub": "Siempre estoy lista para una llamada o un buen café helado.",
 
-    "footer.copyright": "© 2025 ALIZEE MARCHAND. Todos los derechos reservados.",
+    "footer.copyright": "© 2026 ALIZEE MARCHAND. Todos los derechos reservados.",
   },
 
   zh: {
@@ -447,6 +447,6 @@ export const homeDict: Record<Lang, Record<string, string>> = {
     "digcta.title": "Let’s meet and have a talk!",
     "digcta.sub": "我随时乐意接个电话，或者喝杯冰咖啡聊聊。",
 
-    "footer.copyright": "© 2025 ALIZEE MARCHAND. 保留所有权利。",
+    "footer.copyright": "© 2026 ALIZEE MARCHAND. 保留所有权利。",
   },
 };
