@@ -64,6 +64,17 @@ function isActive(href: string): boolean {
 
   .fnav__burger { display: none; }
 
+  /* Écrans moyens : menu resserré, sinon il touche le sélecteur de langue (surtout en français) */
+  @media (min-width: 1025px) and (max-width: 1400px) {
+    .fnav__menu { gap: 2px; }
+    .fnav__link { padding: 13px 13px; font-size: 15px; }
+  }
+  /* Plus étroit encore : le menu se cale à gauche */
+  @media (min-width: 1025px) and (max-width: 1140px) {
+    .fnav { left: 20px; transform: none; }
+    .fnav.fnav--hidden { transform: translateY(-180%); }
+  }
+
   @media (max-width: 1024px) {
     .fnav { left: auto; right: 20px; top: 20px; transform: none; }
     .fnav.fnav--hidden { transform: translateY(-180%); }

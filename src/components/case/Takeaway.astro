@@ -1,0 +1,23 @@
+---
+// Fin de page : ce que j'en retiens, puis l'autre appli.
+import Arrow from "../Arrow.astro";
+
+interface Props { lead: string; text: string[]; next: { label: string; href: string } }
+const { lead, text, next } = Astro.props;
+---
+
+<section class="cs-sec cs-sec--light">
+  <div class="container tk">
+    <h2 class="cs-lead">{lead}</h2>
+    <div class="cs-text">
+      {text.map((t) => <p>{t}</p>)}
+      <a href={next.href} class="btn btn--primary tk__next">{next.label} <Arrow /></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tk { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(1.75rem, 6vw, 6rem); align-items: start; }
+  .tk__next { align-self: flex-start; margin-top: 16px; }
+  @media (max-width: 860px) { .tk { grid-template-columns: minmax(0, 1fr); } }
+</style>

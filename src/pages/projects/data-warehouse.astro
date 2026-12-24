@@ -372,7 +372,7 @@ const cleaning = [
     /* padding vertical : sans lui le lien ne fait que 21px de haut,
        sous le minimum tactile sur mobile */
     padding-block: 10px;
-    color: rgba(255,255,255,.55); font-size: 14px; text-decoration: none;
+    color: rgba(255,255,255,.56); font-size: 14px; text-decoration: none;
     margin-bottom: clamp(2rem, 4vw, 3rem);
     transition: color .25s, gap .25s;
   }
@@ -399,7 +399,7 @@ const cleaning = [
     padding-top: clamp(1.75rem, 3vw, 2.5rem);
     border-top: 1px solid rgba(255,255,255,.1);
   }
-  .dwh-facts li { color: rgba(255,255,255,.45); font-size: 14px; }
+  .dwh-facts li { color: rgba(255,255,255,.56); font-size: 14px; }
   .dwh-facts span {
     display: block;
     font-family: var(--font); font-weight: 300; letter-spacing: -.03em;
@@ -436,7 +436,7 @@ const cleaning = [
     font-size: 12px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase;
     color: var(--primary);
   }
-  .dwh-kicker--dark { color: rgba(25,25,25,.45); }
+  .dwh-kicker--dark { color: rgba(25,25,25,.66); }
 
   .dwh-head { max-width: 720px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
   .dwh-h2 {
@@ -447,7 +447,7 @@ const cleaning = [
   }
   .dwh-sec--light .dwh-h2 { color: var(--ink); }
   .dwh-sub { margin-top: 18px; font-size: 17px; line-height: 1.65; color: rgba(255,255,255,.6); }
-  .dwh-sec--light .dwh-sub { color: rgba(25,25,25,.6); }
+  .dwh-sec--light .dwh-sub { color: rgba(25,25,25,.66); }
 
   /* ---------- FIGURES ---------- */
   .dwh-fig { margin-block: clamp(2rem, 4vw, 3rem); }
@@ -459,10 +459,10 @@ const cleaning = [
   }
   .dwh-fig__hint { display: none; }
   .dwh-fig figcaption {
-    margin-top: 14px; font-size: 14px; color: rgba(25,25,25,.5);
+    margin-top: 14px; font-size: 14px; color: rgba(25,25,25,.66);
   }
   .dwh-fig--dark img { border-color: rgba(255,255,255,.12); }
-  .dwh-fig--dark figcaption { color: rgba(255,255,255,.45); }
+  .dwh-fig--dark figcaption { color: rgba(255,255,255,.56); }
 
   /* ---------- COUCHES ---------- */
   .dwh-layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -480,13 +480,13 @@ const cleaning = [
   .dwl__name { font-family: var(--font); font-weight: 500; font-size: 1.15rem; color: var(--ink); }
   .dwl__role {
     margin-left: auto; font-size: 11px; letter-spacing: .1em; text-transform: uppercase;
-    color: rgba(25,25,25,.4);
+    color: rgba(25,25,25,.66);
   }
   .dwl__def { font-size: 15px; line-height: 1.55; color: rgba(25,25,25,.7); }
   .dwl__specs { margin-top: 20px; display: flex; flex-direction: column; gap: 14px; }
   .dwl__specs dt {
     font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
-    color: rgba(25,25,25,.4); margin-bottom: 5px;
+    color: rgba(25,25,25,.66); margin-bottom: 5px;
   }
   .dwl__specs dd { margin: 0; font-size: 14.5px; line-height: 1.5; color: rgba(25,25,25,.72); }
   .dwl__ex {
@@ -535,7 +535,7 @@ const cleaning = [
     background: #191919; border-radius: 28px;
   }
   .dwh-check__title { font-family: var(--font); font-weight: 400; font-size: 1.4rem; color: var(--white); }
-  .dwh-check__sub { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,.5); }
+  .dwh-check__sub { margin-top: 10px; font-size: 15px; color: rgba(255,255,255,.56); }
   .dwh-check__list {
     margin-top: 26px; display: grid; grid-template-columns: repeat(2, 1fr);
     gap: 12px 30px; counter-reset: chk; list-style: none;
@@ -587,9 +587,9 @@ const cleaning = [
     .dwh-fig img { width: auto; max-width: none; height: 300px; border-radius: 14px; }
     .dwh-fig__hint {
       display: block; margin-top: 10px;
-      font-size: 13px; color: rgba(25,25,25,.45);
+      font-size: 13px; color: rgba(25,25,25,.66);
     }
-    .dwh-fig--dark .dwh-fig__hint { color: rgba(255,255,255,.42); }
+    .dwh-fig--dark .dwh-fig__hint { color: rgba(255,255,255,.56); }
   }
   @media (max-width: 600px) {
     .dwh-facts { gap: 1.75rem 2.5rem; }

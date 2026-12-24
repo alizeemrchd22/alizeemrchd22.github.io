@@ -1,0 +1,57 @@
+---
+// « My latest developments » : mes applis, sur l'accueil et sur /portfolio.
+// Textes dans src/data/apps.ts, traductions dans src/i18n/home.ts.
+import Arrow from "./Arrow.astro";
+import { apps } from "../data/apps";
+
+/** aligned : mêmes marges que .container (pages internes). Sans : celles de la grille de l’accueil. */
+interface Props { aligned?: boolean }
+const { aligned = false } = Astro.props;
+---
+
+<section class="apps" id="apps">
+  <div class={aligned ? "container" : "apps__inner"}>
+    <header class="apps__head">
+      <h2 class="section-title" data-i18n="apps.title">My latest developments</h2>
+      <p class="apps__sub" data-i18n="apps.sub">Two apps I designed and built from scratch. RVN is my favourite: I train with it.</p>
+    </header>
+    <ul class="apps__grid">
+      {apps.map((a) => (
+        <li class="app reveal">
+          <a href={a.href} class="app__link">
+            <span class="app__pic"><img src={a.card} alt={a.alt} width="1260" height="1088" loading="lazy" /></span>
+            <span class="app__row">
+              <span class="app__name">{a.name}</span>
+              <span class="app__cta"><span data-i18n="apps.cta">How I built it</span> <Arrow /></span>
+            </span>
+            <span class="app__line" data-i18n={`apps.${a.id}.line`}>{a.line}</span>
+          </a>
+          <ul class="app__stack">{a.stack.map((s) => <li>{s}</li>)}</ul>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .apps { background: var(--bg); padding-block: clamp(3.5rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem); }
+  .apps__inner { width: 100%; max-width: 1284px; margin-inline: auto; padding-inline: 24px; }
+  .apps__head { max-width: 760px; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+  .apps__sub { margin-top: 18px; color: rgba(255,255,255,.68); font-size: 18px; line-height: 1.6; }
+
+  .apps__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px 24px; }
+  .app__link { display: block; border-radius: 24px; }
+  .app__pic { display: block; overflow: hidden; border-radius: 24px; }
+  .app__pic img { width: 100%; height: auto; transition: transform .6s cubic-bezier(.22,1,.36,1); }
+  .app__link:hover .app__pic img { transform: scale(1.04); }
+  .app__row { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-top: 26px; }
+  .app__name { font-weight: 300; font-size: clamp(1.7rem, 2.8vw, 2.3rem); line-height: 1.1; letter-spacing: -.02em; }
+  .app__cta { display: inline-flex; align-items: center; gap: 12px; color: var(--primary); font-size: 17px; text-align: right; }
+  .app__cta :global(.arrow) { width: 15px; height: 15px; flex: none; transition: transform .3s cubic-bezier(.22,1,.36,1); }
+  .app__link:hover .app__cta :global(.arrow) { transform: translate(2px, -2px); }
+  .app__line { display: block; margin-top: 10px; color: rgba(255,255,255,.72); font-size: 18px; line-height: 1.5; }
+  .app__stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .app__stack li { padding: 7px 14px; border-radius: 999px; font-size: 15px; line-height: 1.4; background: rgba(240,239,233,.04); border: 1px solid rgba(240,239,233,.12); color: rgba(240,239,233,.72); }
+
+  @media (max-width: 768px) { .apps__grid { grid-template-columns: minmax(0, 1fr); } }
+</style>

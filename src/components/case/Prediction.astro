@@ -1,0 +1,56 @@
+---
+// RVN : l'erreur de mon modèle face à ma montre, y compris quand elle fait mieux.
+import Arrow from "../Arrow.astro";
+import { rvn } from "../../data/apps";
+const { title, text, chart, bars, link } = rvn.prediction;
+const max = Math.max(...bars.map((b) => b.value));
+---
+
+<section class="cs-sec cs-sec--light">
+  <div class="container pr">
+    <div>
+      <h2 class="cs-h2">{title}</h2>
+      <div class="cs-text pr__text">
+        {text.map((t) => <p>{t}</p>)}
+        <a href={link.href} class="btn btn--outline-dark pr__link" target="_blank" rel="noopener noreferrer">{link.label} <Arrow /></a>
+      </div>
+    </div>
+    <figure class="pr__fig reveal">
+      <figcaption>{chart}</figcaption>
+      <ul>
+        {bars.map((b) => (
+          <li class:list={["pr__bar", { "pr__bar--main": b.main }]}>
+            <p class="pr__label">{b.label}</p>
+            <div class="pr__rail">
+              <span class="pr__fill" style={`--w:${(b.value / max) * 100}%`}></span>
+              <span class="pr__value">{b.value}%</span>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .pr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); align-items: center; }
+  .pr__text { margin-top: 26px; }
+  .pr__link { align-self: flex-start; margin-top: 12px; }
+  .pr__fig { margin: 0; padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: 32px; background: #191919; color: var(--white); }
+  .pr__fig figcaption { font-size: 17px; color: rgba(255,255,255,.7); }
+  .pr__fig ul { display: flex; flex-direction: column; gap: 30px; margin-top: 34px; }
+  .pr__label { font-size: 17px; line-height: 1.4; }
+  .pr__rail { display: flex; align-items: center; gap: 14px; margin-top: 12px; }
+  /* 78 % : garde la place de la valeur au bout de la plus longue barre */
+  .pr__fill { flex: none; width: calc(var(--w) * .78); height: 30px; border-radius: 4px 999px 999px 4px; background: rgba(255,255,255,.34); transform-origin: left; }
+  .pr__value { font-weight: 300; font-size: 1.6rem; line-height: 1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .pr__bar--main .pr__fill { background: var(--primary); }
+  .pr__bar--main .pr__label, .pr__bar--main .pr__value { color: var(--primary); }
+
+  /* Les barres se remplissent une fois, quand la figure arrive à l'écran */
+  :global(.js) .pr__fig .pr__fill { transform: scaleX(0); transition: transform .9s .15s cubic-bezier(.22,1,.36,1); }
+  :global(.js) .pr__fig:global(.is-visible) .pr__fill { transform: scaleX(1); }
+
+  @media (max-width: 960px) { .pr { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 600px) { .pr__fill { width: calc(var(--w) * .66); } }
+</style>

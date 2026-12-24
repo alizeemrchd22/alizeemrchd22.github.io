@@ -1,0 +1,36 @@
+---
+// Contraintes techniques : le titre reste en vue à gauche, les problèmes défilent à droite.
+import type { Problem } from "../../data/apps";
+
+interface Props { title: string; items: Problem[] }
+const { title, items } = Astro.props;
+---
+
+<section class="cs-sec">
+  <div class="container pb">
+    <h2 class="cs-h2 pb__title">{title}</h2>
+    <ul class="pb__list">
+      {items.map((p) => (
+        <li class="pb__item">
+          <h3 class="pb__name">{p.title}</h3>
+          <p class="pb__problem">{p.problem}</p>
+          <p class="pb__answer">{p.answer}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .pb { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+  .pb__title { position: sticky; top: 130px; }
+  .pb__item + .pb__item { margin-top: clamp(2.25rem, 4vw, 3.25rem); padding-top: clamp(2.25rem, 4vw, 3.25rem); border-top: 1px solid rgba(255,255,255,.12); }
+  .pb__name { font-weight: 400; font-size: clamp(1.3rem, 2.1vw, 1.7rem); line-height: 1.25; letter-spacing: -.01em; color: var(--white); }
+  .pb__problem { margin-top: 14px; font-size: 17px; line-height: 1.65; color: rgba(255,255,255,.66); }
+  .pb__answer { margin-top: 12px; font-size: 17px; line-height: 1.65; color: var(--primary); }
+
+  @media (max-width: 860px) {
+    .pb { grid-template-columns: minmax(0, 1fr); }
+    .pb__title { position: static; }
+  }
+</style>

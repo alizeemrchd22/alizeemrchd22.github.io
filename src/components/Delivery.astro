@@ -200,8 +200,11 @@ const support = [
   .pmstep__goal { margin-top: 6px; font-size: 15.5px; line-height: 1.4; color: var(--primary); min-height: 2.8em; }
   .pmstep__text { margin-top: 10px; font-size: 15.5px; line-height: 1.6; color: rgba(255,255,255,.62); }
 
-  @media (max-width: 1240px) {
+  /* Entre 1240 et 1400 px, le texte n'avait plus que ~100 px à côté de la boucle : on l'empile */
+  @media (max-width: 1400px) {
     .pmd__build { grid-template-columns: 1fr; justify-items: center; align-content: start; gap: 28px; padding: 0 20px 0 0; }
+  }
+  @media (max-width: 1240px) {
     .pmrail { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 40px; }
     .pmstep:nth-child(3) .pmstep__marker { right: 0; }
     .pmsup__item { grid-template-columns: 1fr; }

@@ -9,6 +9,8 @@ const PAGES = [
   "/competencies",
   "/about-me",
   "/projects/data-warehouse",
+  "/projects/rvn",
+  "/projects/handover",
 ];
 
 // Taille tactile minimale recommandée (WCAG 2.5.8 / Apple HIG).

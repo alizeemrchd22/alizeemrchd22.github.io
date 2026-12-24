@@ -98,6 +98,8 @@ ul { margin: 0; padding: 0; list-style: none; }
   /* Bascule de couleur en fondu doux — le bouton reste parfaitement fixe */
   transition: background-color .35s ease, border-color .35s ease, color .35s ease;
 }
+/* Très petits téléphones : le bouton passe à la ligne au lieu de sortir de l'écran */
+@media (max-width: 360px) { .btn { padding: 22px; gap: 14px; line-height: 1.2; white-space: normal; } }
 .btn .arrow { width: 18px; height: 18px; flex: none; transition: transform .3s cubic-bezier(.22,1,.36,1); }
 .btn:hover .arrow { transform: translate(2px, -2px); }
 .btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }

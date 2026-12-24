@@ -1,0 +1,40 @@
+/* Base commune des pages d'applis (RVN, Handover).
+   Mêmes mesures que la page Data Warehouse : titres légers, sections noir / crème,
+   gros angle partagé, jaune réservé à ce qui compte. */
+
+.cs-sec { position: relative; background: var(--bg); padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+.cs-sec--light {
+  background: var(--cream); color: var(--ink);
+  border-top-left-radius: var(--section-radius);
+  border-bottom-right-radius: var(--section-radius);
+}
+.cs-head { max-width: 720px; margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem); }
+.cs-h2 {
+  font-family: var(--font); font-weight: 300; letter-spacing: -.02em;
+  font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.1; text-wrap: balance;
+  color: var(--white);
+}
+.cs-sub { margin-top: 18px; font-size: 17px; line-height: 1.65; color: rgba(255,255,255,.66); }
+.cs-note { margin-top: 20px; font-size: 14px; line-height: 1.55; color: rgba(255,255,255,.6); }
+
+.cs-sec--light .cs-h2 { color: var(--ink); }
+.cs-sec--light .cs-sub { color: rgba(25,25,25,.7); }
+.cs-sec--light .cs-note { color: rgba(25,25,25,.66); }
+
+/* Texte courant : première phrase en grand, puis le reste */
+.cs-lead {
+  font-weight: 300; letter-spacing: -.015em; text-wrap: balance;
+  font-size: clamp(1.45rem, 2.6vw, 2.1rem); line-height: 1.28;
+}
+.cs-text { display: flex; flex-direction: column; gap: 20px; font-size: 17px; line-height: 1.7; color: rgba(255,255,255,.68); }
+.cs-sec--light .cs-text { color: rgba(25,25,25,.72); }
+
+@media (max-width: 1024px) {
+  .cs-sec--light {
+    border-top-left-radius: clamp(60px, 12vw, 120px);
+    border-bottom-right-radius: clamp(60px, 12vw, 120px);
+  }
+}
+@media (max-width: 600px) {
+  .cs-sec .btn { white-space: normal; }
+}

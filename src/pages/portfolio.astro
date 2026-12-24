@@ -2,6 +2,7 @@
 import Layout from "../layouts/Layout.astro";
 import Arrow from "../components/Arrow.astro";
 import PageHero from "../components/PageHero.astro";
+import LatestApps from "../components/LatestApps.astro";
 import DigCta from "../components/DigCta.astro";
 import Footer from "../components/Footer.astro";
 import { site } from "../data/content";
@@ -32,27 +33,7 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
       </ul>
     </PageHero>
 
-    <!-- ============ PROJET FAVORI : RVN ============ -->
-    <!-- Uniquement des faits déjà publiés sur le site de RVN. -->
-    <section class="pfav" id="favorite">
-      <div class="container pfav__grid">
-        <div class="pfav__text">
-          <h2 class="section-title">My favorite project: RVN</h2>
-          <p class="pfav__lead">A training plan that adapts to your day. I’m a triathlete, I wanted an app that understood the other 22 hours, so I built it.</p>
-          <p>Every morning, RVN reads your sleep, your training load, your watch and how you say you feel, then keeps, moves, shortens or swaps the session. It always tells you why.</p>
-          <p>It also predicts race times by learning how you climb. On my own nine races, the average error was 8.7%, against 26.8% for my watch, which assumes a flat course. Correct the watch for climbing and it does just as well: I publish that too.</p>
-          <ul class="pfav__stack">
-            {["Next.js", "TypeScript", "PostgreSQL", "Prisma", "Garmin data"].map((t) => <li class="dchip">{t}</li>)}
-          </ul>
-          <div class="pfav__cta">
-            <a href="https://rvn-website.vercel.app/today" class="btn btn--primary" target="_blank" rel="noopener noreferrer">Try the demo <Arrow /></a>
-            <a href="https://rvn-website.vercel.app/algorithm" class="btn btn--outline" target="_blank" rel="noopener noreferrer">How it works <Arrow /></a>
-          </div>
-        </div>
-        <img class="pfav__img" src="/assets/projects/rvn-today.webp" width="1920" height="1350" loading="lazy"
-          alt="RVN’s demo: the athlete wakes up with a sore shin, and the app changes the session planned for the day." />
-      </div>
-    </section>
+    <LatestApps aligned />
 
     <!-- ============ LISTING DES PROJETS (section claire) ============ -->
     <!-- Trois colonnes décalées : la répartition initiale est faite au build,
@@ -207,7 +188,7 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
     padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
     border-top: 1px solid rgba(255,255,255,.12);
   }
-  .dhero__stats li { color: rgba(255,255,255,.45); font-size: 15px; }
+  .dhero__stats li { color: rgba(255,255,255,.56); font-size: 15px; }
   .dhero__stats span { display: block; color: var(--white); font-size: 26px; font-weight: 300; letter-spacing: -.01em; }
 
   /* ---------------- PROJETS ---------------- */
@@ -265,7 +246,7 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
 
   .dcard__head { position: relative; max-width: 62ch; }
   .dcard__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  .dcard__period { color: rgba(255,255,255,.4); font-size: 15px; }
+  .dcard__period { color: rgba(255,255,255,.56); font-size: 15px; }
   .dcard__title {
     margin-top: 18px; font-family: var(--font); font-weight: 300;
     font-size: clamp(1.9rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -.02em;
@@ -299,7 +280,7 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
   }
   .dspec__label {
     font-family: var(--font); font-size: 13px; font-weight: 600;
-    letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.45);
+    letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.56);
     margin-bottom: 14px;
   }
   .dspec__chips { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -336,7 +317,7 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
   .dmodel:last-child { border-bottom: none; padding-bottom: 0; }
   .dmodel:first-child { padding-top: 0; }
   .dmodel__name { color: rgba(250,250,250,.88); font-size: 15.5px; line-height: 1.4; }
-  .dmodel__metric { color: rgba(255,255,255,.38); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
+  .dmodel__metric { color: rgba(255,255,255,.56); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; }
   .dmodel__value {
     font-family: "Red Hat Mono", monospace;
     color: var(--primary); font-size: 15px; font-weight: 500;
@@ -376,11 +357,11 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
   .dtools__side { display: flex; align-items: baseline; gap: 12px; }
   .dtools__num {
     font-family: var(--font); font-weight: 300; font-size: 15px;
-    color: rgba(25,25,25,.3); letter-spacing: .04em;
+    color: rgba(25,25,25,.66); letter-spacing: .04em;
   }
   .dtools__count {
     margin-left: auto;
-    font-size: 13px; color: rgba(25,25,25,.35);
+    font-size: 13px; color: rgba(25,25,25,.66);
   }
   .dtools__chips { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -400,16 +381,6 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
     .dcard__foot .btn { width: 100%; justify-content: center; }
   }
 
-  /* ---------- PROJET FAVORI ---------- */
-  .pfav { background: var(--bg); padding-block: clamp(3rem, 6vw, 5rem); }
-  .pfav__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-  .pfav__text p { margin-top: 18px; color: rgba(250,250,250,.65); font-size: 17px; line-height: 1.6; }
-  .pfav__text .pfav__lead { margin-top: 24px; color: var(--white); font-size: 21px; line-height: 1.5; }
-  .pfav__stack { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; }
-  .pfav__cta { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 32px; }
-  .pfav__img { width: 100%; height: auto; border-radius: 30px; }
-  @media (max-width: 1024px) { .pfav__grid { grid-template-columns: minmax(0, 1fr); } }
-  @media (max-width: 600px) { .pfav__cta .btn { width: 100%; justify-content: center; } .pfav__img { border-radius: 20px; } }
 
   /* ---------- LISTING (section claire, même courbe que la Toolbox) ---------- */
   .plist {
@@ -421,7 +392,7 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
   }
   .plist__head { max-width: 720px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
   .plist .section-title { color: var(--ink); }
-  .plist__sub { margin-top: 18px; color: rgba(25,25,25,.6); font-size: 18px; line-height: 1.55; }
+  .plist__sub { margin-top: 18px; color: rgba(25,25,25,.66); font-size: 18px; line-height: 1.55; }
 
   .plist__filters { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .pfilter {
@@ -497,7 +468,7 @@ const engCount = dsProjects.filter((p) => p.category === "engineering").length;
   .ptile__cta { position: absolute; inset: 0; z-index: 4; cursor: pointer; background: none; border: none; }
   .ptile__cta:focus-visible { outline: 2px solid #191919; outline-offset: 4px; border-radius: 30px; }
 
-  .plist__empty { margin-top: 24px; color: rgba(25,25,25,.5); }
+  .plist__empty { margin-top: 24px; color: rgba(25,25,25,.66); }
 
   @media (prefers-reduced-motion: reduce) { .ptile, .ptile__art, .ptile__arrow { transition: none; } }
 

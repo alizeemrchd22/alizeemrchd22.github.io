@@ -1,0 +1,98 @@
+---
+// RVN : le trajet d'une donnée, de la montre à l'écran. On ouvre une étape à la fois.
+import { rvn } from "../../data/apps";
+const { title, sub, steps } = rvn.pipeline;
+const first = 1;
+---
+
+<section class="cs-sec">
+  <div class="container">
+    <header class="cs-head">
+      <h2 class="cs-h2">{title}</h2>
+      <p class="cs-sub">{sub}</p>
+    </header>
+
+    <div class="pl" id="pipeline" style={`--at:${first}; --count:${steps.length}`}>
+      <div class="pl__track">
+        <span class="pl__line" aria-hidden="true"></span>
+        <span class="pl__done" aria-hidden="true"></span>
+        <div class="pl__stops" role="group" aria-label="Steps of the data">
+          {steps.map((s, i) => (
+            <button type="button" class:list={["pl__stop", { "is-passed": i <= first }]} aria-pressed={i === first ? "true" : "false"} data-stop={i}>
+              <span class="pl__dot" aria-hidden="true"></span>
+              <span class="pl__name">{s.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="pl__panels" aria-live="polite">
+        {steps.map((s, i) => (
+          <div class:list={["pl__panel", { "is-on": i === first }]} data-panel={i}>
+            <p class="pl__tech">{s.tech}</p>
+            <p class="pl__text">{s.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pl__track { position: relative; }
+  /* La ligne va du premier point au dernier : une demi-colonne de marge de chaque côté */
+  .pl__line, .pl__done { position: absolute; top: 27px; left: calc(50% / var(--count)); height: 2px; border-radius: 2px; }
+  .pl__line { right: calc(50% / var(--count)); background: rgba(255,255,255,.18); }
+  .pl__done {
+    width: calc(100% - 100% / var(--count)); background: var(--primary);
+    transform: scaleX(calc(var(--at) / (var(--count) - 1))); transform-origin: left;
+    transition: transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .pl__stops { position: relative; display: grid; grid-template-columns: repeat(var(--count), minmax(0, 1fr)); }
+  .pl__stop {
+    font: inherit; background: none; border: 0; cursor: pointer; color: rgba(255,255,255,.66);
+    display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 16px 4px;
+    transition: color .3s ease;
+  }
+  .pl__dot { width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 2px solid rgba(255,255,255,.4); transition: background-color .3s ease, border-color .3s ease, box-shadow .3s ease; }
+  .pl__name { font-size: clamp(1.05rem, 1.7vw, 1.35rem); }
+  .pl__stop:hover { color: var(--white); }
+  .pl__stop:hover .pl__dot { border-color: var(--primary); }
+  .pl__stop.is-passed .pl__dot { border-color: var(--primary); background: var(--primary); }
+  .pl__stop[aria-pressed="true"] { color: var(--primary); }
+  .pl__stop[aria-pressed="true"] .pl__dot { box-shadow: 0 0 0 7px rgba(252,255,64,.2); }
+
+  .pl__panels { display: grid; margin-top: clamp(1.5rem, 3vw, 2.5rem); padding: clamp(1.75rem, 3.5vw, 3rem); border-radius: 32px; background: #222; }
+  .pl__panel {
+    grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 12px clamp(1.5rem, 4vw, 4rem); align-items: baseline;
+    opacity: 0; visibility: hidden; transition: opacity .35s ease, visibility 0s .35s;
+  }
+  .pl__panel.is-on { opacity: 1; visibility: visible; transition: opacity .35s ease; }
+  .pl__tech { color: var(--primary); font-size: 17px; line-height: 1.5; }
+  .pl__text { font-weight: 300; font-size: clamp(1.15rem, 1.9vw, 1.5rem); line-height: 1.5; letter-spacing: -.005em; }
+
+  /* Téléphone : la ligne devient verticale, étapes en liste */
+  @media (max-width: 760px) {
+    .pl__line, .pl__done { top: calc(50% / var(--count)); bottom: calc(50% / var(--count)); left: 27px; right: auto; width: 2px; height: auto; }
+    .pl__done { transform: scaleY(calc(var(--at) / (var(--count) - 1))); transform-origin: top; }
+    .pl__stops { grid-template-columns: minmax(0, 1fr); }
+    .pl__stop { flex-direction: row; gap: 18px; padding: 14px 16px; text-align: left; }
+    .pl__panel { grid-template-columns: minmax(0, 1fr); align-content: start; }
+    .pl__panels { border-radius: 26px; }
+  }
+</style>
+
+<script>
+  const pl = document.getElementById("pipeline");
+  const stops = pl?.querySelectorAll<HTMLButtonElement>("[data-stop]") ?? [];
+  stops.forEach((stop, at) =>
+    stop.addEventListener("click", () => {
+      pl!.style.setProperty("--at", String(at));
+      stops.forEach((s, i) => {
+        s.setAttribute("aria-pressed", String(i === at));
+        s.classList.toggle("is-passed", i <= at);
+      });
+      pl!.querySelectorAll<HTMLElement>("[data-panel]").forEach((p, i) => p.classList.toggle("is-on", i === at));
+    })
+  );
+</script>
